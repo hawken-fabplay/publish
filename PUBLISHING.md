@@ -11,9 +11,10 @@ Personal work does **not** go here. It goes to Nick's personal publishing repo o
 /items.js            the list of everything published (newest first)
 /assets/site.css     shared styles for every page
 /assets/favicon.svg
-/_template/          starting point for a new page (blocked from the live site)
+/_template/          starting points for a page and a section (blocked from the live site)
 /_tools/og.js        share-image generator (blocked from the live site)
-/<slug>/index.html   one folder per published item
+/<slug>/index.html   one folder per published item (or section landing page)
+/<section>/<page>/   pages inside a section
 /<slug>/og.png       1200×630 share image for that item
 /<slug>/…            the item's own images and files
 /404.html
@@ -23,13 +24,31 @@ Personal work does **not** go here. It goes to Nick's personal publishing repo o
 ## Publishing a new item
 
 1. Pick a **slug**: short, lowercase, dashes (`nerdy-derby-rules`). If the slug is already taken, pick a new one rather than overwriting it, unless Nick says to update that page.
-2. Copy `_template/index.html` to `/<slug>/index.html` and fill in every `{{…}}`.
+2. Copy `_template/index.html` to `/<slug>/index.html` and fill in every `{{…}}`. For a standalone page, `{{BACK_HREF}}` is `/` and `{{BACK_LABEL}}` is `All items`.
 3. Write the body using the shared classes (`h2`, `h3`, `blockquote`, `.callout`, `figure`). A tool or interactive page may bring its own inline CSS and JS. It still gets the shared top bar, fonts and colors.
 4. Make `/<slug>/og.png` (1200×630) with `_tools/og.js`: `NODE_PATH="$(npm root -g)" FONTS_DIR=… node _tools/og.js "<Tag>" "<Title>" <slug>/og.png` (setup notes are at the top of the file).
 5. Add an entry at the **top** of `items.js`.
 6. Commit with a message like `Publish: <title>` and push to `main`. The live URL is `https://hawken-fabplay.netlify.app/<slug>/`.
 
 When the content comes from a chat: build a designed page from it, not a transcript. Keep Nick's voice and his facts. Leave out the back-and-forth.
+
+## Sections
+
+A section is a project with several pages, like an event (rules, registration, results) or a course (overview plus one page per unit). It gets one line on the home page with a "Section · n" badge, and a landing page that lists its pages.
+
+**Use a section when** a project will have three or more pages, or clearly will grow. One-off pages stay standalone. If a standalone page later needs siblings, turn it into a section: move the page to `/<section>/<page>/`, and leave a short redirect in `netlify.toml` from the old URL so shared links keep working.
+
+**Starting a section:**
+1. Copy `_template/section/index.html` to `/<section>/index.html`. Fill in TITLE, SUMMARY, SLUG (the section slug), TAG and INTRO. INTRO is optional HTML that sits above the page list (a `<div class="section-intro">…</div>` with a paragraph or two), or empty.
+2. Make `/<section>/og.png` with `_tools/og.js` and the kicker `Section`.
+3. Add an entry to `items.js` with `type: "section"`.
+
+**Adding a page to a section:**
+1. Build it like any page, at `/<section>/<page>/index.html`. Set `{{SLUG}}` to `<section>/<page>`, `{{BACK_HREF}}` to `/<section>/`, and `{{BACK_LABEL}}` to the section's title.
+2. Add an entry to `items.js` with `slug: "<section>/<page>"` and `section: "<section>"`. Add `order: 1, 2, 3…` when the pages have a natural sequence (steps, units); leave it out for pages that are just newest-first (updates, results).
+3. Its og.png goes in `/<section>/<page>/og.png`.
+
+The home page search still finds pages inside sections.
 
 ## House style
 
