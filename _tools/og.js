@@ -1,5 +1,6 @@
 // usage: node og.js "<kicker>" "<title>" <out.png>
 // Needs: FONTS_DIR pointing at a node_modules/@fontsource parent, e.g. `npm i @fontsource/instrument-serif@5.1.0 @fontsource/jetbrains-mono@5.1.1` in a scratch folder, then FONTS_DIR=<that folder>/node_modules
+// Run with: NODE_PATH="$(npm root -g)" FONTS_DIR=... node _tools/og.js "<Tag>" "<Title>" <slug>/og.png
 const { chromium } = require('playwright');
 const [kicker, title, out] = process.argv.slice(2);
 const fs=require('fs');const F1=fs.readFileSync(process.env.FONTS_DIR+'/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2').toString('base64');const F2=fs.readFileSync(process.env.FONTS_DIR+'/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2').toString('base64');

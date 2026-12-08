@@ -25,7 +25,7 @@ Personal work does **not** go here. It goes to Nick's personal publishing repo o
 1. Pick a **slug**: short, lowercase, dashes (`nerdy-derby-rules`). If the slug is already taken, pick a new one rather than overwriting it, unless Nick says to update that page.
 2. Copy `_template/index.html` to `/<slug>/index.html` and fill in every `{{…}}`.
 3. Write the body using the shared classes (`h2`, `h3`, `blockquote`, `.callout`, `figure`). A tool or interactive page may bring its own inline CSS and JS. It still gets the shared top bar, fonts and colors.
-4. Make `/<slug>/og.png` (1200×630) with `_tools/og.js`: `FONTS_DIR=… node _tools/og.js "<Tag>" "<Title>" <slug>/og.png` (setup notes are at the top of the file).
+4. Make `/<slug>/og.png` (1200×630) with `_tools/og.js`: `NODE_PATH="$(npm root -g)" FONTS_DIR=… node _tools/og.js "<Tag>" "<Title>" <slug>/og.png` (setup notes are at the top of the file).
 5. Add an entry at the **top** of `items.js`.
 6. Commit with a message like `Publish: <title>` and push to `main`. The live URL is `https://hawken-fabplay.netlify.app/<slug>/`.
 
