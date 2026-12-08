@@ -1,6 +1,6 @@
 # FabPlay Published: how this site works
 
-This repo is **hawken-fabplay/publish**, Nick DiGiorgio's public site for school-facing work from the Hawken makerspaces and media lab. Netlify deploys `main` automatically on every push, with no build step.
+This repo is **hawken-fabplay/publish**, Nick DiGiorgio's public site for school-facing work from the Hawken makerspaces and media lab. Live at **https://hawken-fabplay.netlify.app**. Netlify deploys `main` automatically on every push, with no build step.
 
 Personal work does **not** go here. It goes to Nick's personal publishing repo on `ndigi-code`.
 
@@ -27,7 +27,7 @@ Personal work does **not** go here. It goes to Nick's personal publishing repo o
 3. Write the body using the shared classes (`h2`, `h3`, `blockquote`, `.callout`, `figure`). A tool or interactive page may bring its own inline CSS and JS. It still gets the shared top bar, fonts and colors.
 4. Make `/<slug>/og.png` (1200×630) with `_tools/og.js`: `FONTS_DIR=… node _tools/og.js "<Tag>" "<Title>" <slug>/og.png` (setup notes are at the top of the file).
 5. Add an entry at the **top** of `items.js`.
-6. Commit with a message like `Publish: <title>` and push to `main`. The live URL is `https://<netlify-site>/<slug>/`.
+6. Commit with a message like `Publish: <title>` and push to `main`. The live URL is `https://hawken-fabplay.netlify.app/<slug>/`.
 
 When the content comes from a chat: build a designed page from it, not a transcript. Keep Nick's voice and his facts. Leave out the back-and-forth.
 
