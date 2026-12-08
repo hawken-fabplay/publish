@@ -11,10 +11,10 @@
 */
 window.PUBLISHED = [
   {
-    slug: "hello-fabplay",
-    title: "Hello, FabPlay",
-    summary: "A test page to confirm publishing works end to end: Claude → GitHub → Netlify.",
+    slug: "about",
+    title: "What goes on FabPlay Published",
+    summary: "Where the Hawken makerspaces and media lab put guides, events, course materials and project write-ups online, and what stays off.",
     date: "2026-12-08",
-    tag: "notes"
+    tag: "guide"
   }
 ];
