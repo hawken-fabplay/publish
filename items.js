@@ -17,6 +17,13 @@
 */
 window.PUBLISHED = [
   {
+    slug: "fidget-clicker-cube",
+    title: "Fidget Clicker Cube: how it goes together",
+    summary: "A seven-step build guide for the Fab Lab's laser-cut and 3D-printed fidget cube, with a real keyboard switch inside.",
+    date: "2026-12-09",
+    tag: "guide"
+  },
+  {
     slug: "about",
     title: "What goes on FabPlay Published",
     summary: "Where the Hawken makerspaces and media lab put guides, events, course materials and project write-ups online, and what stays off.",
