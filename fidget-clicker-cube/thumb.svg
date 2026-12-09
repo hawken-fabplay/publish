@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="An acrylic cube with a keyboard switch above it">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+
+<polygon class="gl ln" points="106.0,101.0 160.0,132.0 160.0,188.0 106.0,157.0"/>
+<polygon class="gl ln" points="160.0,132.0 214.0,101.0 214.0,157.0 160.0,188.0"/>
+<line class="t" x1="122" y1="125" x2="148" y2="140"/><line class="t" x1="122" y1="137" x2="140" y2="147"/>
+<polygon class="f1 ln" points="160.0,70.0 214.0,101.0 160.0,132.0 106.0,101.0"/>
+<polygon class="f2 ln" points="160.0,90.0 176.0,99.5 160.0,109.0 144.0,99.5"/>
+<line class="d" x1="160" y1="58" x2="160" y2="96"/>
+<polygon class="a ln" points="144.0,38.0 160.0,47.0 160.0,59.0 144.0,50.0"/><polygon class="a ln" points="176.0,38.0 160.0,47.0 160.0,59.0 176.0,50.0"/>
+<polygon class="f1 ln" points="160.0,29.0 176.0,38.0 160.0,47.0 144.0,38.0"/>
+<line class="ln" x1="156" y1="38" x2="164" y2="38"/><line class="ln" x1="160" y1="34" x2="160" y2="42"/>
+<path class="as" d="M190 30 q8 6 6 16 M200 22 q12 10 8 26"/>
+</svg>

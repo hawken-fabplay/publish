@@ -18,6 +18,7 @@
 window.PUBLISHED = [
   {
     slug: "slides-scroll-feed",
+    thumb: "thumb.svg",
     title: "Turn a Google Slides deck into a scrolling signage feed",
     summary: "Show a deck people keep editing as a slow, endless vertical scroll on any screen. Free, with no server to run.",
     date: "2026-12-09",
@@ -25,6 +26,7 @@ window.PUBLISHED = [
   },
   {
     slug: "fidget-clicker-cube",
+    thumb: "thumb.svg",
     title: "Fidget Clicker Cube: how it goes together",
     summary: "A seven-step build guide for the Fab Lab's laser-cut and 3D-printed fidget cube, with a real keyboard switch inside.",
     date: "2026-12-09",
@@ -32,6 +34,7 @@ window.PUBLISHED = [
   },
   {
     slug: "about",
+    thumb: "thumb.svg",
     title: "What goes on FabPlay Published",
     summary: "Where the Hawken makerspaces and media lab put guides, events, course materials and project write-ups online, and what stays off.",
     date: "2026-12-08",

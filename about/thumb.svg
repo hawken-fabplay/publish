@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Four tiles: a wrench, a flag, a book and a cube">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+
+<rect class="f1 ln" x="58" y="26" width="96" height="68" rx="6"/><rect class="f1 ln" x="166" y="26" width="96" height="68" rx="6"/>
+<rect class="f1 ln" x="58" y="106" width="96" height="68" rx="6"/><rect class="f1 ln" x="166" y="106" width="96" height="68" rx="6"/>
+<path class="ln" d="M92 72 l22 -22 m-2 -10 a10 10 0 1 0 12 12 l-6 -2 l-4 -4z"/>
+<path class="ln" d="M204 76 v-38"/><path class="a ln" d="M204 40 h28 l-7 9 l7 9 h-28z"/>
+<path class="f2 ln" d="M80 126 q14 -6 26 2 v34 q-12 -8 -26 -2z"/><path class="f2 ln" d="M106 128 q12 -8 26 -2 v34 q-14 -6 -26 2z"/>
+<polygon class="f1 ln" points="214,122 234,133 214,144 194,133"/><polygon class="f2 ln" points="194,133 214,144 214,164 194,153"/><polygon class="a ln" points="234,133 214,144 214,164 234,153"/>
+</svg>
