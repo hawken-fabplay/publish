@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Two infrared beams across a track lane wired to a microcontroller board, with a stopwatch above">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55} .k{fill:#1c2430}
+.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8} .k{fill:#e8e4d8}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+<polygon class="f2 ln" points="20,150 200,60 300,110 120,200"/>
+<line class="d" x1="110" y1="105" x2="210" y2="155"/>
+<polygon class="f1 ln" points="96,92 110,85 110,110 96,117"/><polygon class="f1 ln" points="196,142 210,135 210,160 196,167"/>
+<line class="as" x1="110" y1="98" x2="196" y2="148"/>
+<polygon class="f1 ln" points="146,67 160,60 160,85 146,92"/><polygon class="f1 ln" points="246,117 260,110 260,135 246,142"/>
+<line class="as" x1="160" y1="73" x2="246" y2="123"/>
+<path class="d" d="M260 130 L292 146 L292 168"/>
+<polygon class="gl ln" points="262,168 296,151 314,160 280,177"/>
+<line class="ln" x1="276" y1="166" x2="290" y2="159"/><line class="ln" x1="282" y1="169" x2="296" y2="162"/>
+<circle class="f1 ln" cx="64" cy="58" r="30"/><circle class="ln" cx="64" cy="58" r="24"/>
+<rect class="a ln" x="58" y="18" width="12" height="8" rx="2"/>
+<line class="ln" x1="64" y1="58" x2="64" y2="40"/><line class="ln" x1="64" y1="58" x2="78" y2="66"/>
+<circle class="k" cx="64" cy="58" r="2.5"/>
+</svg>

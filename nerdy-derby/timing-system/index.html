@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building the Nerdy Derby race timer · FabPlay</title>
+<meta name="description" content="How we’re timing a two-lane, 31 ft track to the thousandth of a second with infrared beams, an ESP32 and a race control laptop that logs every run to Google Sheets.">
+<meta property="og:title" content="Building the Nerdy Derby race timer">
+<meta property="og:description" content="How we’re timing a two-lane, 31 ft track to the thousandth of a second with infrared beams, an ESP32 and a race control laptop that logs every run to Google Sheets.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hawken-fabplay.netlify.app/nerdy-derby/timing-system/">
+<meta property="og:image" content="https://hawken-fabplay.netlify.app/nerdy-derby/timing-system/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="meta" href="/nerdy-derby/">← Nerdy Derby</a>
+</div></header>
+
+<main class="wrap">
+  <article class="article">
+    <div class="kicker">Project</div>
+    <h1>Building the Nerdy Derby race timer</h1>
+    <p class="dek">How we’re timing a two-lane, 31 ft track to the thousandth of a second with infrared beams, an ESP32 and a race control laptop that logs every run to Google Sheets.</p>
+    <div class="byline">December 9, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+
+    <style>
+  .nd-fig { margin: 28px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); padding: 16px; }
+  .nd-fig svg { display: block; width: 100%; height: auto; }
+  .nd-fig svg text { font-family: var(--mono); font-size: 12px; fill: var(--ink-soft); }
+  .nd-fig svg .lbl { fill: var(--ink); font-weight: 600; }
+  .nd-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font: 12px/1.4 var(--mono); color: var(--ink-soft); letter-spacing: .04em; }
+  .nd-btn { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; border-radius: 4px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+  .nd-btn.ghost { background: transparent; color: var(--ink); }
+  .nd-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .nd-flow { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .nd-flow li { border: 1px solid var(--rule); border-radius: 6px; padding: 14px; background: var(--paper); }
+  .nd-flow .n { font: 600 11px/1 var(--mono); letter-spacing: .1em; color: var(--accent); margin-bottom: 8px; }
+  .nd-flow .hw .n { color: var(--accent); }
+  .nd-flow .sw .n { color: var(--blue); }
+  .nd-flow b { display: block; font: 400 22px/1.1 var(--serif); margin-bottom: 4px; }
+  .nd-flow p { margin: 0; font-size: 14px; color: var(--ink-soft); }
+  .nd-parts { list-style: none; padding: 0; margin: 16px 0; border-top: 1px solid var(--rule); }
+  .nd-parts li { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .nd-parts .q { font: 600 14px/1.6 var(--mono); color: var(--accent); }
+  .nd-steps { counter-reset: s; list-style: none; padding: 0; }
+  .nd-steps li { counter-increment: s; position: relative; padding: 0 0 14px 44px; }
+  .nd-steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 2px; font: 600 13px/1 var(--mono); background: var(--board); color: var(--board-ink); padding: 5px 6px; border-radius: 3px; }
+  @media (max-width: 640px) { .nd-flow { grid-template-columns: 1fr; } .nd-fig { padding: 10px; } }
+  #nd-flags rect.dk { fill: var(--ink); } #nd-flags rect.lt { fill: var(--paper); stroke: var(--ink); stroke-width: .5; }
+</style>
+
+<p>Every Nerdy Derby run gets timed to the thousandth of a second, logged to the car that ran it, and put up on the big screen as it happens. Here's how we're building the timer in the FabLab: a two-lane, 31 ft gravity track, infrared beams, an ESP32 and a laptop running race control.</p>
+
+<figure class="nd-fig">
+<svg id="nd-track" viewBox="0 0 680 460" role="img" aria-label="Side view of the two-lane track with start gate, speed and finish beams, ESP32, race control laptop, Google Sheet and big screen">
+  <rect x="430" y="30" width="210" height="120" rx="8" fill="var(--board)" stroke="var(--rule)"/>
+  <text x="446" y="56" style="fill:#8a93a3">NERDY DERBY · HEAT</text>
+  <circle cx="452" cy="86" r="5" fill="var(--accent)"/>
+  <text id="tv1" x="464" y="91" style="fill:var(--board-ink);font-size:14px;font-weight:600">Lane 1   0.000 s</text>
+  <circle cx="452" cy="116" r="5" fill="#7fb0f0"/>
+  <text id="tv2" x="464" y="121" style="fill:var(--board-ink);font-size:14px;font-weight:600">Lane 2   0.000 s</text>
+  <text id="tvw" x="446" y="142" style="fill:#f0f0f0"></text>
+  <text x="535" y="168" text-anchor="middle">Big screen</text>
+  <text x="60" y="62">Start gate + switch</text>
+  <text x="250" y="120" text-anchor="middle">31 ft · 2 lanes</text>
+  <text x="540" y="262" text-anchor="middle">Speed</text>
+  <text x="585" y="262" text-anchor="middle">Finish</text>
+  <line x1="40" y1="330" x2="640" y2="330" stroke="var(--ink-soft)" opacity=".5"/>
+  <g transform="translate(14,-10)">
+    <path d="M60 110 C200 110 260 300 400 300 L620 300 L620 312 L400 312 C252 312 192 122 60 122 Z" fill="var(--ink)" opacity=".18"/>
+    <line x1="540" y1="300" x2="540" y2="282" stroke="var(--ink)" stroke-width="2" opacity=".4"/>
+    <line x1="585" y1="300" x2="585" y2="282" stroke="var(--ink)" stroke-width="2" opacity=".4"/>
+    <circle id="b2s" cx="540" cy="292" r="7" fill="#e24b4a" opacity=".2"/><circle cx="540" cy="292" r="2.5" fill="#e24b4a"/>
+    <circle id="b2f" cx="585" cy="292" r="7" fill="#e24b4a" opacity=".2"/><circle cx="585" cy="292" r="2.5" fill="#e24b4a"/>
+    <rect id="gate2" x="88" y="86" width="5" height="24" rx="1" fill="var(--accent)" opacity=".6"/>
+    <g id="car2"><rect x="-14" y="-13" width="28" height="8" rx="3" fill="var(--blue)"/><rect x="-4" y="-17" width="10" height="5" rx="2" fill="var(--blue)" opacity=".7"/><circle cx="-8" cy="-3" r="3" fill="var(--ink)"/><circle cx="8" cy="-3" r="3" fill="var(--ink)"/></g>
+  </g>
+  <g stroke="var(--ink)" stroke-width="2" opacity=".35">
+    <line x1="80" y1="122" x2="80" y2="330"/><line x1="230" y1="216" x2="230" y2="330"/><line x1="400" y1="312" x2="400" y2="330"/><line x1="610" y1="312" x2="610" y2="330"/>
+  </g>
+  <path d="M60 110 C200 110 260 300 400 300 L620 300 L620 312 L400 312 C252 312 192 122 60 122 Z" fill="var(--ink)" opacity=".42"/>
+  <path id="lanePath" d="M60 110 C200 110 260 300 400 300 L620 300" fill="none" stroke="none"/>
+  <line x1="540" y1="300" x2="540" y2="282" stroke="var(--ink)" stroke-width="2"/>
+  <line x1="585" y1="300" x2="585" y2="282" stroke="var(--ink)" stroke-width="2"/>
+  <circle id="b1s" cx="540" cy="292" r="7" fill="#e24b4a" opacity=".2"/><circle cx="540" cy="292" r="2.5" fill="#e24b4a"/>
+  <circle id="b1f" cx="585" cy="292" r="7" fill="#e24b4a" opacity=".2"/><circle cx="585" cy="292" r="2.5" fill="#e24b4a"/>
+  <line x1="628" y1="300" x2="628" y2="250" stroke="var(--ink)" stroke-width="1.5"/>
+  <g id="nd-flags"><rect class="dk" x="628" y="250" width="8" height="8"/><rect class="lt" x="636" y="250" width="8" height="8"/><rect class="lt" x="628" y="258" width="8" height="8"/><rect class="dk" x="636" y="258" width="8" height="8"/></g>
+  <rect id="gate1" x="88" y="86" width="5" height="24" rx="1" fill="var(--accent)"/>
+  <g id="car1"><rect x="-14" y="-13" width="28" height="8" rx="3" fill="var(--accent)"/><rect x="-4" y="-17" width="10" height="5" rx="2" fill="var(--accent)" opacity=".7"/><circle cx="-8" cy="-3" r="3" fill="var(--ink)"/><circle cx="8" cy="-3" r="3" fill="var(--ink)"/></g>
+  <path d="M100 123 L100 345 L548 345 L548 356" fill="none" stroke="var(--accent)" stroke-dasharray="3 3"/>
+  <path d="M562 312 L562 356" fill="none" stroke="var(--accent)" stroke-dasharray="3 3"/>
+  <rect x="520" y="358" width="90" height="34" rx="5" fill="var(--paper-2)" stroke="var(--accent)"/>
+  <text class="lbl" x="565" y="379" text-anchor="middle">ESP32</text>
+  <line x1="518" y1="380" x2="436" y2="380" stroke="var(--ink-soft)"/>
+  <rect x="340" y="360" width="90" height="56" rx="4" fill="var(--board)" stroke="var(--rule)"/>
+  <rect x="350" y="372" width="40" height="5" rx="2" fill="var(--accent)"/><rect x="350" y="384" width="56" height="5" rx="2" fill="#7fb0f0"/><rect x="350" y="396" width="30" height="5" rx="2" fill="#8a93a3"/>
+  <path d="M330 416 L440 416 L450 424 L320 424 Z" fill="var(--ink)" opacity=".45"/>
+  <text x="385" y="442" text-anchor="middle">Race control laptop</text>
+  <line x1="338" y1="385" x2="274" y2="385" stroke="var(--blue)" stroke-dasharray="4 3"/>
+  <rect x="140" y="360" width="130" height="50" rx="5" fill="var(--paper-2)" stroke="var(--blue)"/>
+  <text class="lbl" x="205" y="381" text-anchor="middle">Google Sheet</text>
+  <text x="205" y="398" text-anchor="middle">runs logged</text>
+</svg>
+<div class="nd-ctl">
+  <button class="nd-btn" onclick="ndRace()">Start race</button>
+  <button class="nd-btn ghost" onclick="ndReset()">Reset</button>
+  <span id="nd-status">Press start to drop the gate</span>
+</div>
+<figcaption>Try it: a simulated heat with random times. The beams flash as each car crosses them.</figcaption>
+</figure>
+
+<h2>How the pieces connect</h2>
+<p>The sensors and timer live on the track. Everything else runs on a laptop and in Google tools the school already uses.</p>
+<ol class="nd-flow">
+  <li class="hw"><div class="n">01 · HARDWARE</div><b>Track sensors</b><p>A start-gate switch and infrared break-beams on each lane.</p></li>
+  <li class="hw"><div class="n">02 · HARDWARE</div><b>ESP32 timer</b><p>Timestamps every beam to the microsecond and sends times over USB.</p></li>
+  <li class="sw"><div class="n">03 · SOFTWARE</div><b>Race control</b><p>A page on the laptop: pick the cars for each lane, run the heat.</p></li>
+  <li class="sw"><div class="n">04 · SOFTWARE</div><b>Big screen</b><p>Live clock, times, speeds and the winner on a projector or TV.</p></li>
+  <li class="sw"><div class="n">05 · SOFTWARE</div><b>Google Sheet</b><p>A Cars tab from the registration form and a Runs tab from the timer.</p></li>
+  <li class="sw"><div class="n">06 · SOFTWARE</div><b>Website tiles</b><p>Every car with its photo, tagline and best time.</p></li>
+</ol>
+
+<div class="callout"><strong>Why go through a laptop?</strong> School Wi-Fi often has login pages and enterprise security that a little ESP32 can't get through. Going over USB to the laptop is more reliable, and the laptop keeps a backup if the internet drops mid-race.</div>
+
+<h2>Where the sensors go</h2>
+<figure class="nd-fig">
+<svg viewBox="0 0 680 300" role="img" aria-label="Top-down view of the two-lane track: start gate at one end, speed beam and finish beam 12 inches apart at the other, wired to an ESP32">
+  <line x1="90" y1="50" x2="560" y2="50" stroke="var(--ink-soft)"/>
+  <line x1="90" y1="44" x2="90" y2="56" stroke="var(--ink-soft)"/><line x1="560" y1="44" x2="560" y2="56" stroke="var(--ink-soft)"/>
+  <text x="325" y="40" text-anchor="middle">About 31 ft, start to finish</text>
+  <text x="90" y="92" text-anchor="middle">Start gate</text>
+  <text x="505" y="92" text-anchor="end">Speed beam</text>
+  <text x="530" y="92" text-anchor="middle">12 in</text>
+  <text x="555" y="92" text-anchor="start">Finish</text>
+  <rect x="60" y="110" width="540" height="36" rx="4" fill="var(--paper-2)" stroke="var(--rule)"/>
+  <rect x="60" y="154" width="540" height="36" rx="4" fill="var(--paper-2)" stroke="var(--rule)"/>
+  <text x="130" y="132">Lane 1</text><text x="130" y="176">Lane 2</text>
+  <path d="M220 128 H300 M292 123 L300 128 L292 133" fill="none" stroke="var(--ink-soft)"/>
+  <path d="M220 172 H300 M292 167 L300 172 L292 177" fill="none" stroke="var(--ink-soft)"/>
+  <line x1="90" y1="104" x2="90" y2="196" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
+  <line x1="500" y1="106" x2="500" y2="194" stroke="#e24b4a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="560" y1="106" x2="560" y2="194" stroke="#e24b4a" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <path d="M90 196 V262 H498" fill="none" stroke="var(--accent)" stroke-dasharray="3 3"/>
+  <path d="M530 194 V240" fill="none" stroke="var(--accent)" stroke-dasharray="3 3"/>
+  <text x="104" y="282">Cat6 cable back to the start switch</text>
+  <rect x="500" y="242" width="140" height="40" rx="5" fill="var(--paper-2)" stroke="var(--accent)"/>
+  <text class="lbl" x="570" y="266" text-anchor="middle">ESP32 + USB</text>
+</svg>
+<figcaption>Top-down view. All the electronics sit at the finish end; only one cable runs the length of the track.</figcaption>
+</figure>
+
+<h3>Start gate</h3>
+<p>A lever microswitch opens the moment the gate drops, so both lanes start at exactly the same instant. If cars get released by hand instead, we'd add a beam at the start of each lane.</p>
+<h3>Speed beam + finish line</h3>
+<p>Two beams per lane, 12 inches apart. A car crosses that gap in under a tenth of a second, which the ESP32 measures to the microsecond. Speed is just 1 ft divided by that time.</p>
+<h3>Beam height</h3>
+<p>About ⅜ to ½ inch above the track surface, so even the lowest, wildest Nerdy Derby car breaks the beam. Emitter on the center divider, receiver on the outer rail.</p>
+
+<h2>Parts list</h2>
+<ul class="nd-parts">
+  <li><span class="q">×1</span><span>ESP32 dev board and a USB cable to the laptop</span></li>
+  <li><span class="q">×4</span><span>IR break-beam sensor pairs (5mm), plus one or two spares</span></li>
+  <li><span class="q">×1</span><span>Lever microswitch for the start gate</span></li>
+  <li><span class="q">35 ft</span><span>Cat6 cable and screw terminals for the run back to the start</span></li>
+  <li><span class="q">—</span><span>Sensor brackets, laser-cut or 3D-printed in the FabLab</span></li>
+  <li><span class="q">opt.</span><span>Two LEDs at the finish that light up for the winning lane</span></li>
+</ul>
+
+<h2>What happens in a heat</h2>
+<ol class="nd-steps">
+  <li>A volunteer picks the cars for Lane 1 and Lane 2 on the race control page.</li>
+  <li>The gate drops and the clock starts.</li>
+  <li>Each car breaks its speed beam, then its finish beam.</li>
+  <li>The big screen shows both times, both speeds and the winner. Both runs are logged to the Google Sheet under each car's number.</li>
+</ol>
+
+<blockquote>A 31 ft gravity run takes roughly two to four seconds. With microsecond timing, even a 0.01 s photo finish is easy to call.</blockquote>
+
+<h2>What's next</h2>
+<p>Next up: the ESP32 code and the race control page, then the registration form and the car tiles. Car numbers start out typed in by a volunteer; NFC stickers that cars tap in at the start gate are on the wish list.</p>
+
+<script>
+(function(){
+  var P=document.getElementById('lanePath'),L=P.getTotalLength();
+  function sAtX(x){var lo=0,hi=L;for(var i=0;i<30;i++){var m=(lo+hi)/2;if(P.getPointAtLength(m).x<x)lo=m;else hi=m;}return lo;}
+  var s0=sAtX(72),sEnd=sAtX(612),sSp=sAtX(540),sFi=sAtX(585),pxFt=(sFi-sAtX(91))/31;
+  var c1=document.getElementById('car1'),c2=document.getElementById('car2');
+  var tv1=document.getElementById('tv1'),tv2=document.getElementById('tv2'),tvw=document.getElementById('tvw'),st=document.getElementById('nd-status');
+  var raf=null;
+  function place(c,s){var p=P.getPointAtLength(s),a=P.getPointAtLength(Math.max(0,s-1)),b=P.getPointAtLength(Math.min(L,s+1));c.setAttribute('transform','translate('+p.x+','+p.y+') rotate('+(Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI)+')');}
+  function flash(id){var e=document.getElementById(id);e.setAttribute('opacity','.75');e.setAttribute('r','11');setTimeout(function(){e.setAttribute('opacity','.2');e.setAttribute('r','7');},220);}
+  function gate(open){['gate1','gate2'].forEach(function(g){var el=document.getElementById(g);if(open)el.setAttribute('transform','rotate(90 93 110)');else el.removeAttribute('transform');});}
+  window.ndReset=function(){cancelAnimationFrame(raf);place(c1,s0);place(c2,s0);gate(false);tv1.textContent='Lane 1   0.000 s';tv2.textContent='Lane 2   0.000 s';tvw.textContent='';st.textContent='Press start to drop the gate';};
+  window.ndRace=function(){ndReset();gate(true);st.textContent='Gate dropped, clock running';
+    var cars=[{el:c1,T:2.6+Math.random()*.6,tv:tv1,n:1,sp:null,fi:null},{el:c2,T:2.6+Math.random()*.6,tv:tv2,n:2,sp:null,fi:null}];
+    var t0=performance.now();
+    function frame(now){var e=(now-t0)/1000,done=true;
+      cars.forEach(function(c){var u=Math.min(e/c.T,1),s=s0+(sEnd-s0)*Math.pow(u,1.8);place(c.el,s);
+        if(c.sp===null&&s>=sSp){c.sp=e;flash('b'+c.n+'s');}
+        if(c.fi===null&&s>=sFi){c.fi=e;flash('b'+c.n+'f');}
+        if(c.fi===null)c.tv.textContent='Lane '+c.n+'   '+e.toFixed(3)+' s';
+        else{var v=((sFi-sSp)/pxFt)/(c.fi-c.sp);c.tv.textContent='L'+c.n+'  '+c.fi.toFixed(3)+' s · '+v.toFixed(1)+' ft/s';}
+        if(u<1)done=false;});
+      if(done){var w=cars[0].fi<cars[1].fi?cars[0]:cars[1];tvw.textContent='LANE '+w.n+' WINS BY '+Math.abs(cars[0].fi-cars[1].fi).toFixed(3)+' S';st.textContent='Both runs logged to the Sheet';}
+      else raf=requestAnimationFrame(frame);}
+    raf=requestAnimationFrame(frame);};
+  ndReset();
+})();
+</script>
+
+  </article>
+</main>
+
+<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+</body>
+</html>

@@ -17,6 +17,25 @@
 */
 window.PUBLISHED = [
   {
+    slug: "nerdy-derby/timing-system",
+    section: "nerdy-derby",
+    order: 1,
+    thumb: "thumb.svg",
+    title: "Building the Nerdy Derby race timer",
+    summary: "Infrared beams, an ESP32 and a race control laptop that time a two-lane, 31 ft track and log every run to Google Sheets.",
+    date: "2026-12-09",
+    tag: "project"
+  },
+  {
+    slug: "nerdy-derby",
+    type: "section",
+    thumb: "thumb.svg",
+    title: "Nerdy Derby",
+    summary: "Hawken’s car track event: build a car, register it, race it on a two-lane track with a homemade electronic timer.",
+    date: "2026-12-09",
+    tag: "event"
+  },
+  {
     slug: "slides-scroll-feed",
     thumb: "thumb.svg",
     title: "Turn a Google Slides deck into a scrolling signage feed",
