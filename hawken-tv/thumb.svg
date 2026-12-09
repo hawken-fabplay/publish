@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A signage screen with announcements, a clock, rotation blocks and a schedule">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8} [fill="#1c2430"]{fill:#5a6780}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+
+<rect class="f2 ln" x="38" y="22" width="244" height="142" rx="8"/>
+<rect class="f1 ln" x="48" y="32" width="224" height="122" rx="3"/>
+<rect class="a" x="54" y="38" width="66" height="110" rx="2"/>
+<line x1="62" y1="56" x2="106" y2="56" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="62" y1="68" x2="96" y2="68" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<line x1="62" y1="92" x2="110" y2="92" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/><line x1="62" y1="102" x2="102" y2="102" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round"/>
+<line class="t" x1="130" y1="48" x2="176" y2="48"/><line class="t" x1="130" y1="60" x2="168" y2="60"/><line class="t" x1="130" y1="84" x2="174" y2="84"/><line class="t" x1="130" y1="96" x2="160" y2="96"/><line class="t" x1="130" y1="120" x2="172" y2="120"/>
+<rect class="f2 ln" x="190" y="40" width="16" height="20" rx="2"/><rect class="f2 ln" x="210" y="40" width="16" height="20" rx="2"/><rect class="f2 ln" x="234" y="40" width="16" height="20" rx="2"/><rect class="f2 ln" x="254" y="40" width="12" height="20" rx="2"/>
+<rect class="a" x="190" y="68" width="14" height="10" rx="1.5"/><rect class="a" x="208" y="68" width="14" height="10" rx="1.5"/><rect class="a" x="226" y="68" width="14" height="10" rx="1.5"/><rect class="a" x="244" y="68" width="14" height="10" rx="1.5"/>
+<line class="t" x1="190" y1="92" x2="262" y2="92"/><line class="t" x1="190" y1="104" x2="250" y2="104"/><line class="t" x1="190" y1="116" x2="262" y2="116"/><line class="t" x1="190" y1="128" x2="240" y2="128"/><line class="t" x1="190" y1="140" x2="256" y2="140"/>
+<path class="ln" d="M140 164 l-10 18 h60 l-10 -18"/>
+</svg>

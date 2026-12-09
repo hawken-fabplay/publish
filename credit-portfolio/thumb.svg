@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A stack of portfolio pages with a ribbon medal">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8} [fill="#1c2430"]{fill:#5a6780}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+
+<rect class="f2 ln" x="92" y="40" width="132" height="104" rx="5" transform="rotate(-7 158 92)"/>
+<rect class="f2 ln" x="98" y="44" width="132" height="104" rx="5" transform="rotate(4 164 96)"/>
+<rect class="f1 ln" x="94" y="48" width="132" height="104" rx="5"/>
+<rect class="a" x="94" y="48" width="132" height="18" rx="5"/><rect class="a" x="94" y="58" width="132" height="8"/>
+<line class="t" x1="106" y1="84" x2="170" y2="84"/><line class="t" x1="106" y1="98" x2="180" y2="98"/><line class="t" x1="106" y1="112" x2="160" y2="112"/>
+<path class="a ln" d="M196 122 l-8 34 l12 -8 l8 12 l4 -36z"/><path class="a ln" d="M216 122 l8 34 l-12 -8 l-8 12 l-4 -36z"/>
+<circle class="f1 ln" cx="206" cy="118" r="16"/><circle class="as" cx="206" cy="118" r="9"/>
+</svg>

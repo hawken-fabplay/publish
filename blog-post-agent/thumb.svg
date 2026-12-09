@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="Slides turning into a written post">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8} [fill="#1c2430"]{fill:#5a6780}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+
+<rect class="f2 ln" x="40" y="44" width="84" height="56" rx="4"/><rect class="f2 ln" x="48" y="56" width="84" height="56" rx="4"/>
+<rect class="f1 ln" x="56" y="68" width="84" height="56" rx="4"/><rect class="a" x="64" y="76" width="30" height="22" rx="2"/><line class="t" x1="102" y1="80" x2="130" y2="80"/><line class="t" x1="102" y1="92" x2="124" y2="92"/>
+<path class="as" d="M150 96 h26 m-8 -8 l8 8 l-8 8"/>
+<path class="f1 ln" d="M190 32 h62 l18 18 v118 h-80z"/><path class="ln" d="M252 32 v18 h18"/>
+<line class="t" x1="202" y1="64" x2="244" y2="64"/><line class="t" x1="202" y1="78" x2="256" y2="78"/><line class="t" x1="202" y1="92" x2="250" y2="92"/><line class="t" x1="202" y1="106" x2="236" y2="106"/><line class="t" x1="202" y1="120" x2="254" y2="120"/>
+<path class="a ln" d="M232 160 l32 -32 l8 8 l-32 32 l-11 3z"/>
+<path class="a" d="M268 28 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z"/>
+</svg>

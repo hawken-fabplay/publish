@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A weekly calendar with colored class blocks">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf} .gl{fill:#cfe0ee;fill-opacity:.55}
+.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .gl{fill:#2b4660} .d,.t{stroke:#e8e4d8} [fill="#1c2430"]{fill:#5a6780}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+<rect class="f1 ln" x="48" y="24" width="224" height="152" rx="6"/><line class="ln" x1="48" y1="44" x2="272" y2="44"/><line class="t" x1="60" y1="34" x2="80" y2="34"/><line class="t" x1="104" y1="34" x2="124" y2="34"/><line class="t" x1="148" y1="34" x2="168" y2="34"/><line class="t" x1="192" y1="34" x2="212" y2="34"/><line class="t" x1="236" y1="34" x2="256" y2="34"/><rect class="f2 ln" x="56" y="52" width="36" height="30" rx="2"/><rect class="a ln" x="56" y="90" width="36" height="36" rx="2"/><rect class="gl ln" x="56" y="134" width="36" height="26" rx="2"/><rect class="gl ln" x="100" y="52" width="36" height="46" rx="2"/><rect class="a ln" x="100" y="106" width="36" height="40" rx="2"/><rect class="f2 ln" x="100" y="154" width="36" height="8" rx="2"/><rect class="f2 ln" x="144" y="52" width="36" height="20" rx="2"/><rect class="a ln" x="144" y="80" width="36" height="62" rx="2"/><rect class="gl ln" x="144" y="150" width="36" height="12" rx="2"/><rect class="a ln" x="188" y="52" width="36" height="36" rx="2"/><rect class="gl ln" x="188" y="96" width="36" height="26" rx="2"/><rect class="f2 ln" x="188" y="130" width="36" height="32" rx="2"/><rect class="gl ln" x="232" y="52" width="36" height="24" rx="2"/><rect class="f2 ln" x="232" y="84" width="36" height="44" rx="2"/><rect class="a ln" x="232" y="136" width="36" height="26" rx="2"/>
+</svg>
