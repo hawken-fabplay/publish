@@ -17,6 +17,13 @@
 */
 window.PUBLISHED = [
   {
+    slug: "slides-scroll-feed",
+    title: "Turn a Google Slides deck into a scrolling signage feed",
+    summary: "Show a deck people keep editing as a slow, endless vertical scroll on any screen. Free, with no server to run.",
+    date: "2026-12-09",
+    tag: "guide"
+  },
+  {
     slug: "fidget-clicker-cube",
     title: "Fidget Clicker Cube: how it goes together",
     summary: "A seven-step build guide for the Fab Lab's laser-cut and 3D-printed fidget cube, with a real keyboard switch inside.",

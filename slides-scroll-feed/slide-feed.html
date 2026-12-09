@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slide Feed</title>
+<style>
+  /* ---------- Look & feel: tweak these ---------- */
+  :root {
+    --bg: #000;          /* page / gap color */
+    --gap: 24px;         /* space between slides */
+    --max-width: 100vw;  /* e.g. 1200px to keep slides from filling ultra-wide screens */
+  }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--bg); }
+  #viewport { position: fixed; inset: 0; overflow: hidden; }
+  #track { will-change: transform; width: min(100%, var(--max-width)); margin: 0 auto; }
+  .set { display: flex; flex-direction: column; gap: var(--gap); padding-bottom: var(--gap); }
+  .set img { display: block; width: 100%; height: auto; }
+  #status { position: fixed; inset: 0; display: grid; place-items: center;
+            color: #888; font: 500 18px system-ui, sans-serif; }
+  #status[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="viewport"><div id="track"></div></div>
+<div id="status">Loading slides…</div>
+
+<script>
+  /* ---------- Setup: paste your Apps Script web app URL (ends in /exec) ---------- */
+  // Your Apps Script web app link (ends in /exec). If your school uses Google Workspace,
+  // you can add the domain version (script.google.com/a/macros/yourschool.org/s/…/exec)
+  // as a second entry: the page tries the next link if one fails, which fixes
+  // browsers signed into several Google accounts.
+  const DATA_URLS = [
+    'PASTE_YOUR_WEB_APP_URL_HERE'
+  ];
+  let urlIndex = 0; // whichever address worked last is tried first next time
+
+  /* ---------- Behavior: tweak these ---------- */
+  const SECONDS_PER_SLIDE = 12;   // how long one slide takes to travel its own height
+  const REFRESH_MINUTES   = 8;    // how often to check the deck for edits
+
+  const track = document.getElementById('track');
+  const status = document.getElementById('status');
+
+  let data = null;        // what's on screen now
+  let pending = null;     // newer deck data, swapped in at the next loop point
+  let offset = 0;         // px scrolled into the current set
+  let setHeight = 0;      // px height of one full pass through the deck
+  let last = null;
+
+  function buildSet(d) {
+    const set = document.createElement('div');
+    set.className = 'set';
+    d.slides.forEach(s => {
+      const img = new Image();
+      img.src = s.url;
+      img.alt = '';
+      img.width = 1600; img.height = Math.round(1600 * d.aspect); // reserve space before load
+      img.onerror = () => requestRefresh(); // image link expired → get fresh ones
+      set.appendChild(img);
+    });
+    return set;
+  }
+
+  function render(d) {
+    track.innerHTML = '';
+    if (!d.slides.length) { status.textContent = 'No slides to show'; status.hidden = false; return; }
+    const first = buildSet(d);
+    track.appendChild(first);
+    setHeight = first.offsetHeight;
+    const copies = Math.ceil(window.innerHeight / Math.max(setHeight, 1)) + 1; // always fill the screen
+    for (let i = 0; i < copies; i++) track.appendChild(buildSet(d));
+    status.hidden = true;
+  }
+
+  function tick(now) {
+    if (last !== null && data && setHeight) {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      offset += (track.clientWidth * data.aspect / SECONDS_PER_SLIDE) * dt;
+      if (offset >= setHeight) {
+        offset -= setHeight;
+        if (pending) { data = pending; pending = null; render(data); } // seamless swap at loop point
+      }
+      track.style.transform = `translate3d(0, ${-offset}px, 0)`;
+    }
+    last = now;
+    requestAnimationFrame(tick);
+  }
+
+  function onResize() {
+    if (!data) return;
+    const old = setHeight;
+    render(data);
+    if (old) offset = offset * (setHeight / old);
+  }
+
+  // Load data with a <script> tag (JSONP) — no fetch(), so school Chrome policies don't block it
+  let refreshing = false;
+  function requestRefresh() {
+    if (refreshing) return;
+    refreshing = true;
+    tryUrl(urlIndex, 0);
+  }
+
+  function tryUrl(i, attempts) {
+    const name = 'slideFeed_' + Date.now();
+    const tag = document.createElement('script');
+    let finished = false;
+    const cleanup = () => { finished = true; clearTimeout(timer); delete window[name]; tag.remove(); };
+    const fail = () => {
+      if (finished) return;
+      cleanup();
+      if (attempts + 1 < DATA_URLS.length) {
+        tryUrl((i + 1) % DATA_URLS.length, attempts + 1); // try the other address
+      } else {
+        refreshing = false;
+        if (!data) status.textContent = 'Could not load slides — retrying…';
+      }
+    };
+    window[name] = d => {
+      if (finished) return;
+      cleanup();
+      refreshing = false;
+      urlIndex = i;
+      if (!data) { data = d; render(data); } else pending = d;
+    };
+    tag.onerror = fail;
+    // a wrong-account page loads as HTML (no callback runs), so treat a silent load as a failure too
+    tag.onload = () => setTimeout(fail, 500);
+    const timer = setTimeout(fail, 20000);
+    tag.src = DATA_URLS[i] + '?callback=' + name;
+    document.body.appendChild(tag);
+  }
+
+  window.addEventListener('resize', () => { clearTimeout(window._rz); window._rz = setTimeout(onResize, 150); });
+  requestRefresh();
+  setInterval(requestRefresh, REFRESH_MINUTES * 60 * 1000);
+  setInterval(() => { if (!data) requestRefresh(); }, 30 * 1000); // keep retrying if the first load failed
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn a Google Slides deck into a scrolling signage feed · FabPlay</title>
+<meta name="description" content="A free, no-server way to show a deck that people keep editing as a slow, endless vertical scroll on any screen, from a hallway TV to ScreenCloud.">
+<meta property="og:title" content="Turn a Google Slides deck into a scrolling signage feed">
+<meta property="og:description" content="A free, no-server way to show a deck that people keep editing as a slow, endless vertical scroll on any screen, from a hallway TV to ScreenCloud.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hawken-fabplay.netlify.app/slides-scroll-feed/">
+<meta property="og:image" content="https://hawken-fabplay.netlify.app/slides-scroll-feed/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="meta" href="/">← All items</a>
+</div></header>
+
+<main class="wrap">
+  <article class="article">
+    <div class="kicker">Guide</div>
+    <h1>Turn a Google Slides deck into a scrolling signage feed</h1>
+    <p class="dek">A free, no-server way to show a deck that people keep editing as a slow, endless vertical scroll on any screen, from a hallway TV to ScreenCloud.</p>
+    <div class="byline">December 9, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+
+    <style>
+  .article pre code { background:none; padding:0; color:inherit; font:inherit; }
+  .demo { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap:24px; align-items:center; margin:28px 0 8px; }
+  .screen { position:relative; aspect-ratio: 9/10; background:#0b0d11; border:10px solid var(--board); border-radius:10px; overflow:hidden; box-shadow: 0 1px 0 var(--rule); }
+  .screen .track { position:absolute; left:8%; right:8%; top:0; display:flex; flex-direction:column; gap:10px; animation: feed 14s linear infinite; }
+  .screen .s { aspect-ratio:16/9; border-radius:3px; padding:10% 9%; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; }
+  .screen .s i { display:block; height:7px; border-radius:2px; background:rgba(255,255,255,.85); }
+  .screen .s i:nth-child(2) { width:60%; opacity:.6; }
+  .s.a { background:linear-gradient(160deg,#d9542b,#8e2c14); } .s.b { background:linear-gradient(160deg,#1f4e8c,#0f2647); }
+  .s.c { background:linear-gradient(160deg,#f2c94c,#a77b10); } .s.d { background:linear-gradient(160deg,#2f7d4f,#174029); }
+  @keyframes feed { from { transform:translateY(0); } to { transform:translateY(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .screen .track { animation:none; } }
+  .demo ul { margin:0; padding-left:1.1em; } .demo li { margin:6px 0; }
+  .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:20px 0; }
+  .flow > div { border:1px solid var(--rule); border-radius:6px; padding:14px; background:var(--paper); position:relative; }
+  .flow .n { font:600 11px/1 var(--mono); color:var(--accent); letter-spacing:.1em; margin-bottom:8px; }
+  .flow b { display:block; font:400 22px/1.1 var(--serif); margin-bottom:6px; }
+  .flow p { margin:0; font-size:15px; color:var(--ink-soft); }
+  .steps { counter-reset:st; list-style:none; padding:0; }
+  .steps > li { counter-increment:st; position:relative; padding:0 0 4px 44px; margin:14px 0; }
+  .steps > li::before { content:counter(st); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:4px; background:var(--ink); color:var(--paper); font:600 13px/28px var(--mono); text-align:center; }
+  .dl { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+  .dl a { font:600 13px/1 var(--mono); letter-spacing:.04em; padding:12px 14px; border-radius:6px; background:var(--accent); color:#fff; text-decoration:none; }
+  .dl a.alt { background:var(--ink); color:var(--paper); }
+  .fix { border-top:1px solid var(--rule); margin:14px 0; }
+  .fix > div { display:grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.4fr); gap:14px; padding:12px 0; border-bottom:1px solid var(--rule); }
+  .fix b { font:600 13px/1.4 var(--mono); }
+  .fix p { margin:0; font-size:15px; }
+  @media (max-width:640px) { .demo, .flow, .fix > div { grid-template-columns:1fr; } .screen { max-width:320px; } }
+</style>
+
+<p>Lots of schools and labs run announcements as a shared Google Slides deck that a few people edit all week. Putting it on a screen usually means the built-in slideshow, with its hard cuts, toolbar and timing you can't control. This setup shows the same deck as a slow, continuous scroll instead: each slide drifts up the screen with the next one right underneath, forever, and edits show up on their own.</p>
+
+<div class="demo">
+  <div class="screen" aria-hidden="true"><div class="track">
+    <div class="s a"><i></i><i></i></div><div class="s b"><i></i><i></i></div><div class="s c"><i></i><i></i></div><div class="s d"><i></i><i></i></div>
+    <div class="s a"><i></i><i></i></div><div class="s b"><i></i><i></i></div><div class="s c"><i></i><i></i></div><div class="s d"><i></i><i></i></div>
+  </div></div>
+  <ul>
+    <li><b>Fits any window.</b> Slides fill the width at the deck's own shape and re-fit when the window or TV resolution changes.</li>
+    <li><b>Never jumps.</b> The last slide flows straight into the first.</li>
+    <li><b>Keeps itself current.</b> It checks the deck every 8 minutes and swaps in changes at the loop point, so nothing pops mid-scroll.</li>
+    <li><b>Respects hidden slides.</b> Skip a slide in the deck and it drops out of the feed.</li>
+    <li><b>Costs nothing.</b> Google Apps Script plus any free static host, and no server to maintain.</li>
+  </ul>
+</div>
+
+<h2>How it works</h2>
+<div class="flow">
+  <div><div class="n">01 · DECK</div><b>Google Slides</b><p>People keep editing the deck exactly as they do now.</p></div>
+  <div><div class="n">02 · SCRIPT</div><b>Apps Script</b><p>A small script asks Google for a picture of every slide and hands back the list.</p></div>
+  <div><div class="n">03 · PAGE</div><b>One HTML file</b><p>Stacks the pictures and scrolls them. Host it anywhere and point your screen at it.</p></div>
+</div>
+<p>Each slide becomes a still image, so text, photos and layouts look exactly like the deck. Videos, animated GIFs and slide transitions don't play.</p>
+
+<h2>What you need</h2>
+<ul>
+  <li>Edit or view access to the deck, through the Google account that will own the script.</li>
+  <li>About 15 minutes.</li>
+  <li>Somewhere to host one HTML file: Netlify, GitHub Pages, or a web space your school already runs.</li>
+</ul>
+
+<div class="dl">
+  <a href="Code.gs.txt" download="Code.gs">Download Code.gs</a>
+  <a class="alt" href="slide-feed.html" download>Download slide-feed.html</a>
+</div>
+
+<h2>Step 1 · Set up the script</h2>
+<ol class="steps">
+  <li>Go to <a href="https://script.google.com">script.google.com</a> and click <b>New project</b>.</li>
+  <li>Replace everything in <code>Code.gs</code> with the script below.</li>
+  <li>Open your deck, copy the long ID between <code>/d/</code> and <code>/edit</code> in its address, and paste it into <code>DECK_ID</code>.</li>
+  <li>In the left sidebar, click <b>Services +</b>, choose <b>Google Slides API</b>, and add it.</li>
+</ol>
+<pre><code>/**
+ * Slide feed data source: turns a Google Slides deck into a list of slide images.
+ * Setup: Services (+) → add &quot;Google Slides API&quot;, then Deploy → New deployment → Web app.
+ */
+
+// The deck&#x27;s ID: the long code between /d/ and /edit in the deck&#x27;s normal edit link
+const DECK_ID = &#x27;PASTE_YOUR_DECK_ID_HERE&#x27;;
+
+// How long to reuse slide images before asking Google again (seconds).
+// Google&#x27;s image links expire after about 30 minutes, so keep this under 1500.
+const CACHE_SECONDS = 600;
+
+function doGet(e) {
+  // The page asks for ?callback=name and gets back a script that calls name({...}).
+  // Loading data with a &lt;script&gt; tag (not fetch) gets past browsers that block outside requests.
+  const cb = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.callback) || &#x27;callback&#x27;;
+  if (!/^[A-Za-z_$][\w$]*$/.test(cb)) return ContentService.createTextOutput(&#x27;bad callback&#x27;);
+  return ContentService
+    .createTextOutput(cb + &#x27;(&#x27; + JSON.stringify(getSlides()) + &#x27;);&#x27;)
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+/** Returns { aspect, slides: [{ id, url }] }. Skipped (hidden) slides are left out. */
+function getSlides() {
+  const cache = CacheService.getScriptCache();
+  const cached = cache.get(&#x27;slides&#x27;);
+  if (cached) return JSON.parse(cached);
+
+  const pres = Slides.Presentations.get(DECK_ID, {
+    fields: &#x27;pageSize,slides(objectId,slideProperties(isSkipped))&#x27;
+  });
+  const aspect = pres.pageSize.height.magnitude / pres.pageSize.width.magnitude;
+
+  const slides = (pres.slides || [])
+    .filter(s =&gt; !(s.slideProperties &amp;&amp; s.slideProperties.isSkipped))
+    .map(s =&gt; {
+      const thumb = Slides.Presentations.Pages.getThumbnail(DECK_ID, s.objectId, {
+        &#x27;thumbnailProperties.thumbnailSize&#x27;: &#x27;LARGE&#x27; // 1600px wide
+      });
+      return { id: s.objectId, url: thumb.contentUrl };
+    });
+
+  const result = { aspect: aspect, slides: slides, fetched: Date.now() };
+  cache.put(&#x27;slides&#x27;, JSON.stringify(result), CACHE_SECONDS);
+  return result;
+}
+</code></pre>
+
+<h2>Step 2 · Publish the script as a web app</h2>
+<ol class="steps">
+  <li>Click <b>Deploy → New deployment</b>, then the gear icon, then <b>Web app</b>.</li>
+  <li>Set <b>Execute as</b> to <b>Me</b> and <b>Who has access</b> to <b>Anyone</b>. Signage players aren't signed into Google, so anything narrower leaves them with a sign-in page.</li>
+  <li>Click <b>Deploy</b>, approve the permissions, and copy the <b>Web app URL</b>, which ends in <code>/exec</code>.</li>
+  <li>Test it in a private (Incognito) window: add <code>?callback=test</code> to the end of the link. You should see a wall of text starting with <code>test({"aspect"</code>.</li>
+</ol>
+<div class="callout"><strong>Before you choose “Anyone”:</strong> anyone with that link can see the slide images. That's fine for a deck meant for public screens. If your deck holds anything internal, keep it on screens inside your own network and talk to your IT team first.</div>
+
+<h2>Step 3 · Make the page</h2>
+<ol class="steps">
+  <li>Download <a href="slide-feed.html" download>slide-feed.html</a>.</li>
+  <li>Open it in a text editor and paste your <code>/exec</code> link in place of <code>PASTE_YOUR_WEB_APP_URL_HERE</code>. Paste it over the whole placeholder, keeping the quotes on either side.</li>
+  <li>Double-click the file to test it. Within a few seconds the slides should start drifting up.</li>
+</ol>
+
+<h3>Tune the look</h3>
+<p>The settings sit at the top of the file:</p>
+<ul>
+  <li><code>SECONDS_PER_SLIDE</code>: scroll speed, the seconds one slide takes to travel its own height (default 12).</li>
+  <li><code>REFRESH_MINUTES</code>: how often it checks the deck for edits (default 8).</li>
+  <li><code>--gap</code> and <code>--bg</code>: the space between slides and its color.</li>
+  <li><code>--max-width</code>: set something like <code>1200px</code> to stop slides stretching across ultra-wide screens.</li>
+</ul>
+
+<h2>Step 4 · Put it on a screen</h2>
+<ol class="steps">
+  <li>Host the file. The quickest way is to drag it onto <a href="https://app.netlify.com/drop">Netlify Drop</a>, or add it to a site you already run.</li>
+  <li>Open the hosted link full-screen on a TV, or add it to your signage software. In <b>ScreenCloud</b>, use the <b>Links</b> app and leave <b>Automatically reload page</b> off, because the page refreshes itself.</li>
+</ol>
+
+<h2>When it doesn't load</h2>
+<div class="fix">
+  <div><b>Stuck on “Could not load slides — retrying…”</b><p>Usually a browser signed into more than one Google account, which Google can send to the wrong account. Test in an Incognito window. On a Workspace domain, add your domain's version of the link as a second entry in <code>DATA_URLS</code>.</p></div>
+  <div><b>“This site can't be reached” on campus</b><p>School filters often block brand-new <code>netlify.app</code> addresses. Host the file on a site the network already allows, or ask IT to allow it.</p></div>
+  <div><b>Signage app won't show the Google link</b><p>Apps like ScreenCloud load links inside a frame. Use your hosted page, not the <code>script.google.com</code> link, which also adds a gray Google banner for outside viewers.</p></div>
+  <div><b>Edits aren't showing</b><p>Wait up to 10 minutes for the script's cache plus the page's refresh. If you changed the script, choose <b>Deploy → Manage deployments → Edit → New version</b>, because saving alone doesn't update the live web app.</p></div>
+</div>
+
+<div class="callout"><strong>Why a script tag and not <code>fetch()</code>?</strong> Managed school Chromebooks and browsers often block pages from requesting data from other sites. Loading the slide list as a script gets past that and still works when the file is opened straight from a desktop.</div>
+
+  </article>
+</main>
+
+<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+</body>
+</html>

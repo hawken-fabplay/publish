@@ -1,0 +1,46 @@
+/**
+ * Slide feed data source: turns a Google Slides deck into a list of slide images.
+ * Setup: Services (+) → add "Google Slides API", then Deploy → New deployment → Web app.
+ */
+
+// The deck's ID: the long code between /d/ and /edit in the deck's normal edit link
+const DECK_ID = 'PASTE_YOUR_DECK_ID_HERE';
+
+// How long to reuse slide images before asking Google again (seconds).
+// Google's image links expire after about 30 minutes, so keep this under 1500.
+const CACHE_SECONDS = 600;
+
+function doGet(e) {
+  // The page asks for ?callback=name and gets back a script that calls name({...}).
+  // Loading data with a <script> tag (not fetch) gets past browsers that block outside requests.
+  const cb = (e && e.parameter && e.parameter.callback) || 'callback';
+  if (!/^[A-Za-z_$][\w$]*$/.test(cb)) return ContentService.createTextOutput('bad callback');
+  return ContentService
+    .createTextOutput(cb + '(' + JSON.stringify(getSlides()) + ');')
+    .setMimeType(ContentService.MimeType.JAVASCRIPT);
+}
+
+/** Returns { aspect, slides: [{ id, url }] }. Skipped (hidden) slides are left out. */
+function getSlides() {
+  const cache = CacheService.getScriptCache();
+  const cached = cache.get('slides');
+  if (cached) return JSON.parse(cached);
+
+  const pres = Slides.Presentations.get(DECK_ID, {
+    fields: 'pageSize,slides(objectId,slideProperties(isSkipped))'
+  });
+  const aspect = pres.pageSize.height.magnitude / pres.pageSize.width.magnitude;
+
+  const slides = (pres.slides || [])
+    .filter(s => !(s.slideProperties && s.slideProperties.isSkipped))
+    .map(s => {
+      const thumb = Slides.Presentations.Pages.getThumbnail(DECK_ID, s.objectId, {
+        'thumbnailProperties.thumbnailSize': 'LARGE' // 1600px wide
+      });
+      return { id: s.objectId, url: thumb.contentUrl };
+    });
+
+  const result = { aspect: aspect, slides: slides, fetched: Date.now() };
+  cache.put('slides', JSON.stringify(result), CACHE_SECONDS);
+  return result;
+}
