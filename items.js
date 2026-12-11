@@ -21,6 +21,14 @@
 */
 window.PUBLISHED = [
   {
+    slug: "rise-alarm",
+    thumb: "thumb.svg",
+    title: "Rise: the puzzle alarm clock",
+    summary: "A landscape phone alarm that keeps ringing until you solve the day's puzzle. One HTML file, free to play, open to remix.",
+    date: "2026-12-11",
+    tag: "tool"
+  },
+  {
     slug: "hawken-tv",
     thumb: "thumb.svg",
     title: "Hawken TV",

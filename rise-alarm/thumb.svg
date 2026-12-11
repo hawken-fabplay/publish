@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A phone turned sideways showing a big clock, with a puzzle piece and alarm bell beside it">
+<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
+<style>
+.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#fbfaf5} .f2{fill:#e6e0cf}
+.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+.dg{fill:none;stroke:#1c2430;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln,.dg{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .d,.t{stroke:#e8e4d8}}
+</style>
+<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+<!-- phone, landscape -->
+<rect class="f2 ln" x="30" y="44" width="200" height="104" rx="16"/>
+<rect class="f1 ln" x="42" y="52" width="176" height="88" rx="6"/>
+<line class="t" x1="54" y1="62" x2="206" y2="62"/>
+<!-- 7:00 drawn as strokes -->
+<path class="dg" d="M86 82h20l-12 34"/>
+<circle class="a" cx="118" cy="92" r="3"/><circle class="a" cx="118" cy="108" r="3"/>
+<rect class="dg" x="128" y="82" width="20" height="34" rx="9"/>
+<rect class="dg" x="156" y="82" width="20" height="34" rx="9"/>
+<line class="t" x1="98" y1="128" x2="162" y2="128"/>
+<!-- rotate arrow -->
+<path class="d" d="M36 34 C 60 14, 110 12, 132 26"/><path class="ln" d="M126 18l7 8-10 3"/>
+<!-- puzzle piece -->
+<path class="a" d="M246 92h18a8 8 0 1 1 14 0h18v18a8 8 0 1 0 0 14v18h-50z"/>
+<path class="ln" d="M246 92h18a8 8 0 1 1 14 0h18v18a8 8 0 1 0 0 14v18h-50z"/>
+<!-- bell -->
+<path class="as" d="M256 66a14 14 0 0 1 28 0v8l5 6h-38l5-6z"/><path class="as" d="M266 84a4 4 0 0 0 8 0"/>
+<path class="as" d="M246 54l-6-6M294 54l6-6"/>
+</svg>

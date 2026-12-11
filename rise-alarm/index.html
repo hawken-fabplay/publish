@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise: the puzzle alarm clock · FabPlay</title>
+<meta name="description" content="A landscape phone alarm that keeps ringing until you solve the day's puzzle. One HTML file, free to play, open to remix.">
+<meta property="og:title" content="Rise: the puzzle alarm clock">
+<meta property="og:description" content="A landscape phone alarm that keeps ringing until you solve the day's puzzle. One HTML file, free to play, open to remix.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hawken-fabplay.netlify.app/rise-alarm/">
+<meta property="og:image" content="https://hawken-fabplay.netlify.app/rise-alarm/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="meta" href="/">← All items</a>
+</div></header>
+
+<main class="wrap">
+  <article class="article">
+    <div class="kicker">tool</div>
+    <h1>Rise: the puzzle alarm clock</h1>
+    <p class="dek">A landscape phone alarm that keeps ringing until you solve the day's puzzle. One HTML file, free to play, open to remix.</p>
+    <div class="byline">December 11, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+
+    <style>
+  .shot { margin: 8px 0 24px; }
+  .shot img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 10px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 8px; }
+  .pair img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 8px; }
+  .puz { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .puz li { border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; background: var(--paper-2); margin: 0; }
+  .puz b { display: block; font: 600 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .map { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
+  .map td { border-top: 1px solid var(--rule); padding: 9px 8px 9px 0; vertical-align: top; }
+  .map code { font: 600 13px var(--mono); color: var(--accent); white-space: nowrap; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+</style>
+
+<div class="btns">
+  <a class="btn" href="app/">Open the alarm ↗</a>
+  <a class="btn ghost" href="app/index.html" download="rise-puzzle-alarm.html">Download the HTML</a>
+  <a class="btn ghost" href="https://github.com/hawken-fabplay/publish/blob/main/rise-alarm/app/index.html" target="_blank" rel="noopener">Source on GitHub</a>
+</div>
+
+<figure class="shot">
+  <img src="home.jpg" alt="Rise home screen in the cream Dawn theme: a large serif clock reading 2:31 PM, the date, and buttons for Settings, Friends, My sounds, Set alarm and Store" width="1400" height="647">
+  <figcaption>The home screen in the Dawn theme. Turn the phone sideways; Rise only runs in landscape.</figcaption>
+</figure>
+
+<p>Rise is an alarm clock that won't let you hit snooze. When it rings, the only way to stop it is to solve the day's puzzle. Everyone gets the same puzzle on the same day, so you can race your friends to be first awake, earn tokens on the leaderboard, and spend them in the store on new alarm sounds and color themes.</p>
+
+<p>The whole thing is one HTML file: no app store, no account, no server. Your settings, tokens and uploaded songs stay on your own phone.</p>
+
+<h2>Seven puzzles, one a day</h2>
+<div class="pair">
+  <img src="tangram.jpg" alt="Triangle tangram puzzle: a pattern of brown triangles on the left and an empty grid on the right to match it" loading="lazy" width="1400" height="646">
+  <img src="pipes.jpg" alt="Pipes puzzle: a grid of pipe pieces to rotate so a path joins the left arrow to the right arrow" loading="lazy" width="1400" height="646">
+</div>
+<ul class="puz">
+  <li><b>Triangle tangram</b>Tap the right board until it matches the left.</li>
+  <li><b>Pixel art</b>Copy the picture, one colored square at a time.</li>
+  <li><b>Spot 12 differences</b>Find what changed between two boards.</li>
+  <li><b>Matching</b>Flip cards to find all 18 pairs.</li>
+  <li><b>Pipes</b>Rotate tiles to connect arrow to arrow.</li>
+  <li><b>Unscramble</b>Twelve morning-ish words, letters mixed up.</li>
+  <li><b>Sorting</b>Move blocks until each tube holds one color.</li>
+</ul>
+
+<h2>Put it on your phone</h2>
+<ol>
+  <li>Open <a href="app/">the alarm</a> in Safari (iPhone) or Chrome (Android).</li>
+  <li>Use <b>Share → Add to Home Screen</b> so it opens full screen like an app.</li>
+  <li>Tap <b>Set alarm</b>, pick a time, then <b>Test alarm</b> once so your phone allows sound.</li>
+  <li>Leave Rise open on the screen overnight, plugged in. It keeps the screen awake and dims itself after 10 PM.</li>
+</ol>
+<p class="callout"><b>Good to know:</b> a web page can't wake a locked phone, so Rise has to stay open in the foreground to ring. The friends and leaderboard are a demo with made-up players; nothing is sent anywhere.</p>
+
+<h2>Remix it</h2>
+<p>Rise is meant to be taken apart. Download the HTML, open it in any text editor (or paste it into Claude and describe what you want), change things, and open the file in a browser to try it. Everything lives in one file, so you can share your version by sending it, dropping it on <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">Netlify Drop</a>, or adding it to Google Sites.</p>
+<p>Where to look inside the file:</p>
+<table class="map">
+  <tr><td><code>SND</code></td><td>Built-in alarm sounds. Each is a wave type, start and end pitch, and length, so you can invent new ones by changing four numbers.</td></tr>
+  <tr><td><code>THEMES</code></td><td>Color themes: store price, background, ink, card and accent colors.</td></tr>
+  <tr><td><code>ART</code></td><td>The faint puzzle-piece line drawings behind each theme.</td></tr>
+  <tr><td><code>GAMES</code></td><td>The seven puzzles. Add an entry here and it joins the daily rotation.</td></tr>
+  <tr><td><code>NET</code>, <code>friends</code></td><td>The demo players and their scores.</td></tr>
+  <tr><td><code>win()</code></td><td>How many tokens each place on the leaderboard earns.</td></tr>
+</table>
+<p>Students and teachers who want to suggest changes to this published version can send them to the Makerspace, or open a pull request on <a href="https://github.com/hawken-fabplay/publish" target="_blank" rel="noopener">GitHub</a>.</p>
+<p style="font: 12px/1.5 var(--mono); color: var(--ink-soft)">Typeface: Ortica by Benedetta Bovani (Collletttivo), SIL Open Font License, plus Merriweather from Google Fonts.</p>
+  </article>
+</main>
+
+<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+</body>
+</html>
