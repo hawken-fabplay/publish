@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rollbot Arcade · FabPlay</title>
+<meta name="description" content="A makerspace screensaver that turns into an arcade game: Rollbot defends the lab from invaders that students design, with a shared scoreboard on a Raspberry Pi.">
+<meta property="og:title" content="Rollbot Arcade">
+<meta property="og:description" content="A makerspace screensaver that turns into an arcade game: Rollbot defends the lab from invaders that students design, with a shared scoreboard on a Raspberry Pi.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://hawken-fabplay.netlify.app/rollbot-arcade/">
+<meta property="og:image" content="https://hawken-fabplay.netlify.app/rollbot-arcade/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps > li { counter-increment: s; position: relative; padding: 0 0 14px 44px; }
+  .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff; font: 600 13px/28px var(--mono); text-align: center; }
+  .net { font: 600 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #6b7280); margin: -18px 0 28px; }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="meta" href="/">← All items</a>
+</div></header>
+
+<main class="wrap">
+  <article class="article">
+    <div class="kicker">Project</div>
+    <h1>Rollbot Arcade</h1>
+    <p class="dek">A makerspace screensaver that turns into an arcade game: Rollbot defends the lab from invaders that students design, with a shared scoreboard on a Raspberry Pi.</p>
+    <div class="byline">December 17, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+
+    <p>Rollbot is a one-wheeled cartoon robot whose head is traced from Nick's 3D-printed robot design. It started as an interactive screensaver. Now, when a lab PC sits idle, Rollbot rolls out and plays <b>Rollbot Invaders</b> on its own. Touch the mouse and you take over. When your game ends, you sign the high-score board with three initials and draw your own invader, which then flies in everyone's games.</p>
+
+<div class="btns">
+  <a class="btn" href="http://172.16.9.242:8080/" target="_blank" rel="noopener">Scoreboard ↗</a>
+  <a class="btn ghost" href="http://172.16.9.242:8080/game.html?from=dashboard" target="_blank" rel="noopener">Play in a browser ↗</a>
+</div>
+<p class="net">These links work on the Hawken school network only.</p>
+
+<figure>
+  <img src="game.png" alt="Rollbot Invaders: the one-wheeled robot under a field of pixel invaders, with a large clock behind and the title Rollbot Invaders" width="1280" height="720" loading="lazy">
+  <figcaption>The screensaver in demo mode: Rollbot plays by itself until someone grabs the mouse</figcaption>
+</figure>
+
+<h2>How to play</h2>
+<div class="facts">
+  <div><b>Move</b><span>The mouse, or the arrow keys</span></div>
+  <div><b>Shield</b><span>Click (or Space). Let go and it's ready again</span></div>
+  <div><b>Energy</b><span>3 cells. A hit costs one; bonus every 15,000 points</span></div>
+  <div><b>Exit</b><span>Esc locks the PC</span></div>
+</div>
+<ul>
+  <li><b>The shield</b> is a dome over Rollbot's head that shrinks while you hold it. It leans the way you're rolling, so roll toward an invader to catch it. Tap fast and it comes right back; hold it for the full time and it needs a second to recharge.</li>
+  <li><b>Every fourth level is a boss.</b> Shield its bombs and they bounce back and damage it.</li>
+  <li><b>The high-score invader</b> is the drawing made by whoever holds first place. Its first visit in a game is normal. After that it comes back bigger, faster and glowing gold, and it's worth 600 points.</li>
+  <li><b>Design an invader</b> after your game: an 11 × 8 grid, mirror drawing, seven colours, and three ways to fly (diver, swooper, floater). Once any player-made invaders exist, only theirs fly.</li>
+</ul>
+
+<h2>The scoreboard</h2>
+<p>A Raspberry Pi in the lab is the hub. It keeps the high scores and the bank of student invaders, and serves a scoreboard page to project on a wall: top scores with each player's invader, the newest designs, which PCs are playing right now, and a feed of boss wins.</p>
+<figure>
+  <img src="scoreboard.jpg" alt="The Rollbot Invaders scoreboard: high scores with each player's invader, the invader bank, a live view of the screensaver and the PCs playing now" width="1920" height="1080" loading="lazy">
+  <figcaption>The scoreboard, shown here with sample data</figcaption>
+</figure>
+
+<h2>How the pieces fit</h2>
+<div class="facts">
+  <div><b>Game</b><span>One HTML file, drawn on a canvas, works offline</span></div>
+  <div><b>Lab PCs</b><span>A small Windows program starts it after 5 idle minutes</span></div>
+  <div><b>Hub</b><span>Raspberry Pi, Python and SQLite, no add-ons</span></div>
+  <div><b>Updates</b><span>PCs load the game from the hub, so a change reaches every PC</span></div>
+</div>
+<p>The game is a single web page. Each lab PC runs a small screensaver program that opens it full screen from the hub. If the hub can't be reached, the PC plays a built-in copy and keeps its scores locally.</p>
+
+<h2>How to update the game</h2>
+<p>A change to the game reaches every lab PC the next time its screensaver starts. Nothing needs to be reinstalled.</p>
+<ol class="steps">
+  <li>Get the new file: <code>game.html</code> for a game-only change, or the hub update zip (<code>rollbot-hub-update.zip</code>) when the hub itself changed too.</li>
+  <li>On a school computer, open the scoreboard and add <code>/admin</code> to the address.</li>
+  <li>Type the admin PIN. It lives on the Pi in <code>~/rollbot-hub/data/config.json</code>.</li>
+  <li>Under <b>Update the hub</b>, choose the file and press <b>Upload</b>. The hub saves a backup first, and if the hub itself changed it restarts in a few seconds.</li>
+  <li>Check that the version number on the admin page changed. If something looks wrong, press <b>Undo</b> to put the previous version back.</li>
+</ol>
+<div class="callout"><b>Scores and invaders are never touched by an update.</b> They live in a separate data folder on the Pi. To keep a copy, copy <code>data/rollbot.db</code> off the Pi.</div>
+
+<h3>Putting it on a new PC</h3>
+<p>On the scoreboard, press <b>Install the screensaver on a Windows PC</b>, unzip the download and run <code>Install.cmd</code>. For a shared lab machine, right-click <code>Install for all users</code> and run it as administrator. The download already knows where the hub is. Windows may warn that the program isn't signed; that's expected for a homemade app.</p>
+
+<h2>Keeping it safe</h2>
+<ul>
+  <li><b>No accounts and no names.</b> The hub stores only three-letter initials, scores, drawings and PC names.</li>
+  <li><b>Moderation.</b> The admin page can hide or delete any score or invader, and new invaders can be set to wait for approval.</li>
+  <li><b>A locked-down admin.</b> After five wrong PIN guesses from one computer, or thirty from everyone in an hour, the admin page locks for 15 minutes. The PIN is never put in web addresses or logs.</li>
+  <li><b>No free text on the big screen.</b> Every line on the scoreboard is written by the hub itself from initials, numbers and PC names.</li>
+</ul>
+
+<h2>What's next</h2>
+<p>Head-to-head across the room: two idle PCs paired up, where an invader you shield gets sent to your opponent's screen. Also on the list: exporting a player's invader as an SVG for the laser cutter or an STL for the 3D printer, a daily challenge, and arcade-cabinet controls.</p>
+
+  </article>
+</main>
+
+<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+</body>
+</html>

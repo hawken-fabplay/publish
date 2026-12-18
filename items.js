@@ -21,6 +21,14 @@
 */
 window.PUBLISHED = [
   {
+    slug: "rollbot-arcade",
+    thumb: "thumb.svg",
+    title: "Rollbot Arcade",
+    summary: "A makerspace screensaver that turns into an arcade game: Rollbot defends the lab from invaders that students design, with a shared scoreboard on a Raspberry Pi.",
+    date: "2026-12-17",
+    tag: "project"
+  },
+  {
     slug: "rise-alarm",
     thumb: "thumb.svg",
     title: "Rise: the puzzle alarm clock",
