@@ -13,28 +13,25 @@
 <meta property="og:image" content="https://hawken-fabplay.netlify.app/{{SLUG}}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="brand" href="/"><span class="dot"></span>FabPlay Published</a>
   <a class="meta" href="{{BACK_HREF}}">← {{BACK_LABEL}}</a>
 </div></header>
 
 <main class="wrap">
   <article class="article">
-    <div class="kicker">{{TAG}}</div>
     <h1>{{TITLE}}</h1>
     <p class="dek">{{SUMMARY}}</p>
-    <div class="byline">{{DATE_LONG}} · Hawken Makerspaces &amp; Media Lab</div>
+    <div class="byline">{{TAG}} from the Hawken Makerspaces &amp; Media Lab, {{DATE_LONG}}</div>
 
     {{BODY}}
   </article>
 </main>
 
-<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+<footer class="wrap foot">FabPlay at Hawken School, Chesterland, Ohio</footer>
 </body>
 </html>

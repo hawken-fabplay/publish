@@ -11,33 +11,34 @@
 <meta property="og:image" content="https://hawken-fabplay.netlify.app/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="brand" href="/"><span class="dot"></span>FabPlay Published</a>
   <span class="meta" id="count"></span>
 </div></header>
 
 <main class="wrap">
+  <div class="ruler" aria-hidden="true"><span style="left:5px">0</span><span style="left:101px">1</span><span style="left:197px">2</span><span style="left:293px">3</span><span style="left:389px">4</span><span style="left:485px">5</span><span style="left:581px">6</span><span style="left:677px">7</span><span style="left:773px">8</span><span style="left:869px">9</span><span style="left:965px">10</span><span style="left:1061px">11</span></div>
   <section class="mast">
-    <div class="kicker">Hawken School · Makerspaces &amp; Media Lab</div>
-    <h1>Made, <em>then</em> shared.</h1>
-    <p>Guides, tools, events and projects from the FabPlay labs, published as we go.</p>
+    <div>
+      <h1>What the FabPlay labs are making</h1>
+      <p>Guides, tools, events and projects from the Hawken School makerspaces and media lab.</p>
+    </div>
+    <div id="lead"></div>
   </section>
 
   <div class="controls" role="search">
-    <input id="q" type="search" placeholder="Search titles and summaries" aria-label="Search">
-    <div id="tags" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <input id="q" type="search" placeholder="Search everything" aria-label="Search titles and summaries">
+    <div id="tags" class="tags"></div>
   </div>
 
   <ul class="board" id="list"></ul>
 </main>
 
-<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+<footer class="wrap foot">FabPlay at Hawken School, Chesterland, Ohio</footer>
 
 <script src="/items.js"></script>
 <script>
@@ -47,18 +48,20 @@
   var q = document.getElementById('q');
   var tagBox = document.getElementById('tags');
   var active = 'all';
-  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function fmt(d) { var p = (d || '').split('-'); return p.length === 3 ? months[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0] : d; }
 
   var tags = ['all'];
+  var names = { all: 'Everything', project: 'Projects', tool: 'Tools', event: 'Events', guide: 'Guides' };
+  function name(t) { return names[t] || t.charAt(0).toUpperCase() + t.slice(1); }
   items.forEach(function (i) { if (!i.section && i.tag && tags.indexOf(i.tag) < 0) tags.push(i.tag); });
   tags.forEach(function (t) {
     var b = document.createElement('button');
-    b.className = 'chip'; b.type = 'button'; b.textContent = t;
+    b.className = 'chip'; b.type = 'button'; b.textContent = name(t); b.dataset.tag = t;
     b.setAttribute('aria-pressed', t === active);
-    b.onclick = function () { active = t; [].forEach.call(tagBox.children, function (c) { c.setAttribute('aria-pressed', c.textContent === t); }); render(); };
+    b.onclick = function () { active = t; [].forEach.call(tagBox.children, function (c) { c.setAttribute('aria-pressed', c.dataset.tag === t); }); render(); };
     tagBox.appendChild(b);
   });
   if (tags.length < 3) tagBox.style.display = 'none';
@@ -71,25 +74,40 @@
     if (i.thumb) return '<img class="th" src="' + (i.thumb.charAt(0) === '/' ? esc(i.thumb) : '/' + esc(i.slug) + '/' + esc(i.thumb)) + '" alt="" loading="lazy" width="320" height="200">';
     return '<span class="th ph" aria-hidden="true"><span>' + esc(i.type === 'section' ? 'Section' : i.tag) + '</span></span>';
   }
+  function count(i) { return items.filter(function (c) { return c.section === i.slug; }).length; }
   function tagFor(i) {
-    if (i.type === 'section') {
-      var n = items.filter(function (c) { return c.section === i.slug; }).length;
-      return '<span class="tag sec">Section · ' + n + '</span>';
-    }
-    return '<span class="tag">' + esc(i.tag) + '</span>';
+    var n = count(i);
+    return '<span class="tag">' + (i.type === 'section' ? esc(i.tag) + ' with ' + n + (n === 1 ? ' page' : ' pages') : esc(i.tag) + ', ' + esc(fmt(i.date))) + '</span>';
   }
+  // A section card names its first few pages, in the same order as its landing page.
+  function inside(i) {
+    if (i.type !== 'section') return '';
+    var kids = items.filter(function (c) { return c.section === i.slug; }).sort(function (a, b) { return (a.order || 1e9) - (b.order || 1e9); });
+    if (!kids.length) return '';
+    return '<span class="in">' + kids.slice(0, 4).map(function (c) { return '<span>' + esc(c.title) + '</span>'; }).join('') +
+      (kids.length > 4 ? '<span>and ' + (kids.length - 4) + ' more</span>' : '') + '</span>';
+  }
+  function words(i) { return '<span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span>' + inside(i) + '</span>'; }
+
+  // The newest item sits beside the masthead. It joins the list only when someone searches or filters.
+  var newest = items.filter(function (i) { return !i.section; })[0];
+  if (newest) {
+    document.getElementById('lead').innerHTML = '<a ' + linkAttrs(newest).replace('class="out"', '') + ' data-lead>' + thumb(newest) + words(newest) +
+      '<span class="tag">Newest ' + esc(newest.tag) + ', ' + esc(fmt(newest.date)) + '</span></a>';
+    document.querySelector('[data-lead]').className = 'lead';
+  }
+
   function render() {
     var term = q.value.trim().toLowerCase();
     var shown = items.filter(function (i) {
       if (i.section && !term) return false;           // section pages live on their section's landing page
+      if (i === newest && !term && active === 'all') return false;
       if (active !== 'all' && i.tag !== active) return false;
       return !term || (i.title + ' ' + i.summary).toLowerCase().indexOf(term) > -1;
     });
     list.innerHTML = shown.map(function (i) {
-      return '<li><a ' + linkAttrs(i) + '>' + thumb(i) +
-        '<span><span class="d">' + esc(fmt(i.date)) + '</span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span></span>' +
-        tagFor(i) + '</a></li>';
-    }).join('') || '<li class="empty">Nothing matches that yet.</li>';
+      return '<li' + (i.type === 'section' ? ' class="stack"' : '') + '><a ' + linkAttrs(i) + '>' + thumb(i) + words(i) + tagFor(i) + '</a></li>';
+    }).join('') || '<li class="empty">Nothing matches. Try a shorter word, or choose Everything.</li>';
     document.getElementById('count').textContent = items.length + (items.length === 1 ? ' page' : ' pages');
   }
   q.addEventListener('input', render);

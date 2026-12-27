@@ -12,23 +12,20 @@
 <meta property="og:image" content="https://hawken-fabplay.netlify.app/icloud-album-gallery/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="brand" href="/"><span class="dot"></span>FabPlay Published</a>
   <a class="meta" href="/">← All items</a>
 </div></header>
 
 <main class="wrap">
   <article class="article">
-    <div class="kicker">tool</div>
     <h1>A one-click gallery for iCloud shared albums</h1>
     <p class="dek">A bookmark that redraws any iCloud shared album as a clean, scrollable gallery grouped by date, with a full-screen viewer.</p>
-    <div class="byline">December 9, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+    <div class="byline">Tool from the Hawken Makerspaces &amp; Media Lab, December 9, 2026</div>
 
     <style>
 .ag{--ag-bg:#0e0e10;--ag-ch:#1c1c20;--ag-t1:#3b4a5c;--ag-t2:#5a4636;--ag-t3:#2f5148;--ag-t4:#4b3f5e;--ag-t5:#5c5536}
@@ -36,7 +33,7 @@
 .ag-fig svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.22)}
 .ag-win{fill:var(--ag-bg)} .ag-chrome{fill:var(--ag-ch)} .ag-url{fill:#2a2a2f} .ag-h{fill:#f3f1ec} .ag-m{fill:#6d6a64}
 .ag-acc{fill:#ffb547} .ag-btn{fill:#24242a} .ag-pill{fill:#2a2a30} .ag-mk{fill:#ffffff;fill-opacity:.16}
-.ag-fig figcaption{font:12px/1.4 var(--mono);color:var(--ink-soft);margin-top:10px;letter-spacing:.04em}
+.ag-fig figcaption{font:15px/1.35 var(--mono);color:var(--ink-soft);margin-top:10px;}
 .ag-get{border:1px solid var(--rule);background:var(--paper-2);border-radius:12px;padding:22px;margin:0 0 8px}
 .ag-drag{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font:600 17px var(--sans);padding:14px 24px 14px 18px;border-radius:999px;cursor:grab;transition:transform .2s}
 .ag-drag:hover{transform:translateY(-2px);color:#fff}
@@ -51,7 +48,7 @@
 .ag-feat b{display:block;color:var(--ink)}
 .ag details{margin-top:28px;border:1px solid var(--rule);border-radius:12px;padding:16px 20px}
 .ag summary{cursor:pointer;font-weight:600}
-.ag textarea{width:100%;box-sizing:border-box;height:110px;font:12px/1.4 var(--mono);background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:10px;resize:vertical}
+.ag textarea{width:100%;box-sizing:border-box;height:110px;font:15px/1.35 var(--mono);background:var(--paper-2);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:10px;resize:vertical}
 @media(max-width:520px){.ag-feat{grid-template-columns:minmax(0,1fr)}}
 .ag-copy{margin-top:10px;background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:9px 18px;font:600 14px var(--sans);cursor:pointer}
 </style>
@@ -103,6 +100,6 @@ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(BM)
   </article>
 </main>
 
-<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+<footer class="wrap foot">FabPlay at Hawken School, Chesterland, Ohio</footer>
 </body>
 </html>

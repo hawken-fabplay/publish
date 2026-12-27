@@ -12,36 +12,33 @@
 <meta property="og:image" content="https://hawken-fabplay.netlify.app/nerdy-derby/timing-system/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="brand" href="/"><span class="dot"></span>FabPlay Published</a>
   <a class="meta" href="/nerdy-derby/">← Nerdy Derby</a>
 </div></header>
 
 <main class="wrap">
   <article class="article">
-    <div class="kicker">Project</div>
     <h1>Building the Nerdy Derby race timer</h1>
     <p class="dek">How we’re timing a two-lane, 31 ft track to the thousandth of a second with infrared beams, an ESP32 and a race control laptop that logs every run to Google Sheets.</p>
-    <div class="byline">December 9, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+    <div class="byline">Project from the Hawken Makerspaces &amp; Media Lab, December 9, 2026</div>
 
     <style>
   .nd-fig { margin: 28px 0; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); padding: 16px; }
   .nd-fig svg { display: block; width: 100%; height: auto; }
   .nd-fig svg text { font-family: var(--mono); font-size: 12px; fill: var(--ink-soft); }
   .nd-fig svg .lbl { fill: var(--ink); font-weight: 600; }
-  .nd-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font: 12px/1.4 var(--mono); color: var(--ink-soft); letter-spacing: .04em; }
-  .nd-btn { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 10px 14px; border-radius: 4px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
+  .nd-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; font: 15px/1.35 var(--mono); color: var(--ink-soft); }
+  .nd-btn { font: 600 15px/1.35 var(--mono); padding: 10px 14px; border-radius: 4px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; }
   .nd-btn.ghost { background: transparent; color: var(--ink); }
   .nd-btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nd-flow { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .nd-flow li { border: 1px solid var(--rule); border-radius: 6px; padding: 14px; background: var(--paper); }
-  .nd-flow .n { font: 600 11px/1 var(--mono); letter-spacing: .1em; color: var(--accent); margin-bottom: 8px; }
+  .nd-flow .n { font: 600 15px/1.35 var(--mono); color: var(--accent); margin-bottom: 8px; }
   .nd-flow .hw .n { color: var(--accent); }
   .nd-flow .sw .n { color: var(--blue); }
   .nd-flow b { display: block; font: 400 22px/1.1 var(--serif); margin-bottom: 4px; }
@@ -51,7 +48,7 @@
   .nd-parts .q { font: 600 14px/1.6 var(--mono); color: var(--accent); }
   .nd-steps { counter-reset: s; list-style: none; padding: 0; }
   .nd-steps li { counter-increment: s; position: relative; padding: 0 0 14px 44px; }
-  .nd-steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 2px; font: 600 13px/1 var(--mono); background: var(--board); color: var(--board-ink); padding: 5px 6px; border-radius: 3px; }
+  .nd-steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 2px; font: 600 15px/1.35 var(--mono); background: var(--board); color: var(--board-ink); padding: 5px 6px; border-radius: 3px; }
   @media (max-width: 640px) { .nd-flow { grid-template-columns: 1fr; } .nd-fig { padding: 10px; } }
   #nd-flags rect.dk { fill: var(--ink); } #nd-flags rect.lt { fill: var(--paper); stroke: var(--ink); stroke-width: .5; }
 </style>
@@ -219,6 +216,6 @@
   </article>
 </main>
 
-<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+<footer class="wrap foot">FabPlay at Hawken School, Chesterland, Ohio</footer>
 </body>
 </html>

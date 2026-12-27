@@ -12,30 +12,27 @@
 <meta property="og:image" content="https://hawken-fabplay.netlify.app/rollbot-arcade/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   .steps { counter-reset: s; list-style: none; padding: 0; }
   .steps > li { counter-increment: s; position: relative; padding: 0 0 14px 44px; }
   .steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
     background: var(--accent); color: #fff; font: 600 13px/28px var(--mono); text-align: center; }
-  .net { font: 600 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted, #6b7280); margin: -18px 0 28px; }
+  .net { font: 600 15px/1.35 var(--mono); color: var(--muted, #6b7280); margin: -18px 0 28px; }
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="brand" href="/"><span class="dot"></span>FabPlay Published</a>
   <a class="meta" href="/">← All items</a>
 </div></header>
 
 <main class="wrap">
   <article class="article">
-    <div class="kicker">Project</div>
     <h1>Rollbot Arcade</h1>
     <p class="dek">A makerspace screensaver that turns into an arcade game: Rollbot defends the lab from invaders that students design, with a shared scoreboard on a Raspberry Pi.</p>
-    <div class="byline">December 17, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+    <div class="byline">Project from the Hawken Makerspaces &amp; Media Lab, December 17, 2026</div>
 
     <p>Rollbot is a one-wheeled cartoon robot whose head is traced from Nick's 3D-printed robot design. It started as an interactive screensaver. Now, when a lab PC sits idle, Rollbot rolls out and plays <b>Rollbot Invaders</b> on its own. Touch the mouse and you take over. When your game ends, you sign the high-score board with three initials and draw your own invader, which then flies in everyone's games.</p>
 
@@ -108,6 +105,6 @@
   </article>
 </main>
 
-<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+<footer class="wrap foot">FabPlay at Hawken School, Chesterland, Ohio</footer>
 </body>
 </html>

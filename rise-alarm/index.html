@@ -12,23 +12,20 @@
 <meta property="og:image" content="https://hawken-fabplay.netlify.app/rise-alarm/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="brand" href="/"><span class="dot"></span>FabPlay Published</a>
   <a class="meta" href="/">← All items</a>
 </div></header>
 
 <main class="wrap">
   <article class="article">
-    <div class="kicker">tool</div>
     <h1>Rise: the puzzle alarm clock</h1>
     <p class="dek">A landscape phone alarm that keeps ringing until you solve the day's puzzle. One HTML file, free to play, open to remix.</p>
-    <div class="byline">December 11, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+    <div class="byline">Tool from the Hawken Makerspaces &amp; Media Lab, December 11, 2026</div>
 
     <style>
   .shot { margin: 8px 0 24px; }
@@ -37,7 +34,7 @@
   .pair img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 8px; }
   .puz { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
   .puz li { border: 1px solid var(--rule); border-radius: 6px; padding: 12px 14px; background: var(--paper-2); margin: 0; }
-  .puz b { display: block; font: 600 12px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .puz b { display: block; font: 600 15px/1.35 var(--mono); color: var(--accent); margin-bottom: 4px; }
   .map { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 15px; }
   .map td { border-top: 1px solid var(--rule); padding: 9px 8px 9px 0; vertical-align: top; }
   .map code { font: 600 13px var(--mono); color: var(--accent); white-space: nowrap; }
@@ -99,6 +96,6 @@
   </article>
 </main>
 
-<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+<footer class="wrap foot">FabPlay at Hawken School, Chesterland, Ohio</footer>
 </body>
 </html>

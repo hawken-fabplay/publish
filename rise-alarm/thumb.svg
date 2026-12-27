@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A phone turned sideways showing a big clock, with a puzzle piece and alarm bell beside it">
-<defs><pattern id="g" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#1f4e8c" stroke-opacity=".13"/></pattern></defs>
 <style>
-.bg{fill:#f4f1e8} .ln{fill:none;stroke:#1c2430;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.f1{fill:#fbfaf5} .f2{fill:#e6e0cf}
-.a{fill:#d9542b} .as{fill:none;stroke:#d9542b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.d{fill:none;stroke:#1c2430;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#1c2430;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
-.dg{fill:none;stroke:#1c2430;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-color-scheme:dark){.bg{fill:#18202b} .ln,.dg{stroke:#e8e4d8} .f1{fill:#10151d} .f2{fill:#232c39} .d,.t{stroke:#e8e4d8}}
+.bg{fill:#ffffff} .ln{fill:none;stroke:#14231e;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.f1{fill:#ffffff} .f2{fill:#dfe9e5}
+.a{fill:#ffc629} .as{fill:none;stroke:#0b6b55;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.d{fill:none;stroke:#14231e;stroke-opacity:.45;stroke-width:1.5;stroke-dasharray:4 4} .t{fill:none;stroke:#14231e;stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+.dg{fill:none;stroke:#14231e;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){.as{stroke:#6fd0b5} .bg{fill:#15211d} .ln,.dg{stroke:#edf3f0} .f1{fill:#1e2d28} .f2{fill:#2a3c36} .d,.t{stroke:#edf3f0}}
 </style>
-<rect class="bg" width="320" height="200"/><rect width="320" height="200" fill="url(#g)"/>
+<rect class="bg" width="320" height="200"/>
 <!-- phone, landscape -->
 <rect class="f2 ln" x="30" y="44" width="200" height="104" rx="16"/>
 <rect class="f1 ln" x="42" y="52" width="176" height="88" rx="6"/>

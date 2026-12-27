@@ -12,23 +12,20 @@
 <meta property="og:image" content="https://hawken-fabplay.netlify.app/slides-scroll-feed/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>FabPlay&nbsp;/&nbsp;Published</a>
+  <a class="brand" href="/"><span class="dot"></span>FabPlay Published</a>
   <a class="meta" href="/">← All items</a>
 </div></header>
 
 <main class="wrap">
   <article class="article">
-    <div class="kicker">Guide</div>
     <h1>Turn a Google Slides deck into a scrolling signage feed</h1>
     <p class="dek">A free, no-server way to show a deck that people keep editing as a slow, endless vertical scroll on any screen, from a hallway TV to ScreenCloud.</p>
-    <div class="byline">December 9, 2026 · Hawken Makerspaces &amp; Media Lab</div>
+    <div class="byline">Guide from the Hawken Makerspaces &amp; Media Lab, December 9, 2026</div>
 
     <style>
   .article pre code { background:none; padding:0; color:inherit; font:inherit; }
@@ -38,25 +35,25 @@
   .screen .s { aspect-ratio:16/9; border-radius:3px; padding:10% 9%; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; }
   .screen .s i { display:block; height:7px; border-radius:2px; background:rgba(255,255,255,.85); }
   .screen .s i:nth-child(2) { width:60%; opacity:.6; }
-  .s.a { background:linear-gradient(160deg,#d9542b,#8e2c14); } .s.b { background:linear-gradient(160deg,#1f4e8c,#0f2647); }
+  .s.a { background:linear-gradient(160deg,#0b6b55,#8e2c14); } .s.b { background:linear-gradient(160deg,#1f4e8c,#0f2647); }
   .s.c { background:linear-gradient(160deg,#f2c94c,#a77b10); } .s.d { background:linear-gradient(160deg,#2f7d4f,#174029); }
   @keyframes feed { from { transform:translateY(0); } to { transform:translateY(-50%); } }
   @media (prefers-reduced-motion: reduce) { .screen .track { animation:none; } }
   .demo ul { margin:0; padding-left:1.1em; } .demo li { margin:6px 0; }
   .flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:20px 0; }
   .flow > div { border:1px solid var(--rule); border-radius:6px; padding:14px; background:var(--paper); position:relative; }
-  .flow .n { font:600 11px/1 var(--mono); color:var(--accent); letter-spacing:.1em; margin-bottom:8px; }
+  .flow .n { font:600 15px/1.35 var(--mono); color:var(--accent); margin-bottom:8px; }
   .flow b { display:block; font:400 22px/1.1 var(--serif); margin-bottom:6px; }
   .flow p { margin:0; font-size:15px; color:var(--ink-soft); }
   .steps { counter-reset:st; list-style:none; padding:0; }
   .steps > li { counter-increment:st; position:relative; padding:0 0 4px 44px; margin:14px 0; }
   .steps > li::before { content:counter(st); position:absolute; left:0; top:0; width:28px; height:28px; border-radius:4px; background:var(--ink); color:var(--paper); font:600 13px/28px var(--mono); text-align:center; }
   .dl { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
-  .dl a { font:600 13px/1 var(--mono); letter-spacing:.04em; padding:12px 14px; border-radius:6px; background:var(--accent); color:#fff; text-decoration:none; }
+  .dl a { font:600 15px/1.35 var(--mono); padding:12px 14px; border-radius:6px; background:var(--accent); color:#fff; text-decoration:none; }
   .dl a.alt { background:var(--ink); color:var(--paper); }
   .fix { border-top:1px solid var(--rule); margin:14px 0; }
   .fix > div { display:grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.4fr); gap:14px; padding:12px 0; border-bottom:1px solid var(--rule); }
-  .fix b { font:600 13px/1.4 var(--mono); }
+  .fix b { font:600 15px/1.35 var(--mono); }
   .fix p { margin:0; font-size:15px; }
   @media (max-width:640px) { .demo, .flow, .fix > div { grid-template-columns:1fr; } .screen { max-width:320px; } }
 </style>
@@ -196,6 +193,6 @@ function getSlides() {
   </article>
 </main>
 
-<footer class="wrap foot">FabPlay · Hawken School · Chesterland, Ohio</footer>
+<footer class="wrap foot">FabPlay at Hawken School, Chesterland, Ohio</footer>
 </body>
 </html>
