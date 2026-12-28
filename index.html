@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FabPlay Published</title>
+<title>Hawken FabPLAI</title>
 <meta name="description" content="Guides, tools, events and projects from the Hawken School makerspaces and media lab.">
-<meta property="og:title" content="FabPlay Published">
+<meta property="og:title" content="Hawken FabPLAI">
 <meta property="og:description" content="Guides, tools, events and projects from the Hawken makerspaces and media lab.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://hawken-fabplay.netlify.app/assets/og-default.png">
@@ -16,7 +16,7 @@
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="brand" href="/"><span class="dot"></span>FabPlay Published</a>
+  <a class="brand" href="/"><span class="dot"></span><span>Hawken FabPL<b class="ai">AI</b></span></a>
   <span class="meta" id="count"></span>
 </div></header>
 
@@ -24,7 +24,7 @@
   <div class="ruler" aria-hidden="true"><span style="left:5px">0</span><span style="left:101px">1</span><span style="left:197px">2</span><span style="left:293px">3</span><span style="left:389px">4</span><span style="left:485px">5</span><span style="left:581px">6</span><span style="left:677px">7</span><span style="left:773px">8</span><span style="left:869px">9</span><span style="left:965px">10</span><span style="left:1061px">11</span></div>
   <section class="mast">
     <div>
-      <h1>What the FabPlay labs are making</h1>
+      <h1>What Hawken FabPL<b class="ai">AI</b> is making</h1>
       <p>Guides, tools, events and projects from the Hawken School makerspaces and media lab.</p>
     </div>
     <div id="lead"></div>
@@ -38,7 +38,7 @@
   <ul class="board" id="list"></ul>
 </main>
 
-<footer class="wrap foot">FabPlay at Hawken School, Chesterland, Ohio</footer>
+<footer class="wrap foot">Hawken FabPL<b class="ai">AI</b>, Chesterland, Ohio</footer>
 
 <script src="/items.js"></script>
 <script>
@@ -87,7 +87,7 @@
     return '<span class="in">' + kids.slice(0, 4).map(function (c) { return '<span>' + esc(c.title) + '</span>'; }).join('') +
       (kids.length > 4 ? '<span>and ' + (kids.length - 4) + ' more</span>' : '') + '</span>';
   }
-  function words(i) { return '<span><span class="t">' + esc(i.title) + '</span><span class="s">' + esc(i.summary) + '</span>' + inside(i) + '</span>'; }
+  function words(i) { return '<span><span class="t">' + esc(i.title).replace('FabPLAI', 'FabPL<b class="ai">AI</b>') + '</span><span class="s">' + esc(i.summary) + '</span>' + inside(i) + '</span>'; }
 
   // The newest item sits beside the masthead. It joins the list only when someone searches or filters.
   var newest = items.filter(function (i) { return !i.section; })[0];

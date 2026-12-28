@@ -225,7 +225,7 @@ window.PUBLISHED = [
   {
     slug: "about",
     thumb: "thumb.svg",
-    title: "What goes on FabPlay Published",
+    title: "What goes on Hawken FabPLAI",
     summary: "Where the Hawken makerspaces and media lab put guides, events, course materials and project write-ups online, and what stays off.",
     date: "2026-12-08",
     tag: "guide"

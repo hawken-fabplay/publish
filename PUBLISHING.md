@@ -1,6 +1,6 @@
-# FabPlay Published: how this site works
+# Hawken FabPLAI: how this site works
 
-This repo is **hawken-fabplay/publish**, Nick DiGiorgio's public site for school-facing work from the Hawken makerspaces and media lab. Live at **https://hawken-fabplay.netlify.app**. Netlify deploys `main` automatically on every push, with no build step.
+This repo is **hawken-fabplay/publish**, Nick DiGiorgio's public site for school-facing work, called **Hawken FabPLAI** from the Hawken makerspaces and media lab. Live at **https://hawken-fabplay.netlify.app**. Netlify deploys `main` automatically on every push, with no build step.
 
 Personal work does **not** go here. It goes to Nick's personal publishing repo on `ndigi-code`.
 
@@ -77,6 +77,7 @@ The site is a **cutting mat with paper on it**. Pages and cards are paper; every
 - **The grid is real:** small squares are 1/4 in, heavy lines are 1 in (24px and 96px), and the ruler on the home page matches. Columns start on inch lines.
 - **Color:** mat green, white paper, dark ink, and one knife yellow for the thing that is selected or most important. Everything lives as CSS variables in `assets/site.css`. Dark mode is automatic.
 - **Type:** Archivo for everything, heavier and wider for titles. It is served from `/assets`, not Google.
+- **The name** is Hawken FabPLAI, with the AI bolder than the rest: `Hawken FabPL<b class="ai">AI</b>`. Use plain "Hawken FabPLAI" where bold isn't possible, such as page titles.
 - **A stack means a section.** Don't stack anything that isn't several pages.
 - **Leave out:** small labels above headings, all-caps labels, monospace for anything but code, one italic or colored word in a headline, dots between bits of text, rounded cards, and cream with a rust accent. Item type and date go in the line under the summary.
 - No build tools, no frameworks, no external `fetch()`. Hawken's Chrome policy blocks external fetches, so data lives in the page or in a local `.js` file.

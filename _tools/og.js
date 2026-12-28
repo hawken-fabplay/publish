@@ -8,6 +8,7 @@ const font = fs.readFileSync(path.join(__dirname, '../assets/archivo.woff2')).to
 const drawing = path.join(path.dirname(out), 'thumb.svg');
 const art = fs.existsSync(drawing) ? `<img src="data:image/svg+xml;base64,${fs.readFileSync(drawing).toString('base64')}">` : '';
 const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const named = s => esc(s).replace('FabPLAI', 'FabPL<b style="font-weight:900">AI</b>');
 const html = `<!doctype html><html><head><style>
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(data:font/woff2;base64,${font})}
 body{margin:0;width:1200px;height:630px;box-sizing:border-box;padding:66px 60px 54px;background-color:#0d6552;color:#fff;font-family:Archivo,sans-serif;
@@ -15,10 +16,10 @@ background-image:linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px)
 display:grid;grid-template-columns:${art ? '480px 540px' : '1fr'};gap:60px;align-items:start}
 .w{height:510px;display:flex;flex-direction:column;justify-content:space-between}
 h1{margin:0;font-weight:800;font-stretch:110%;font-size:${art ? 68 : 120}px;line-height:1;letter-spacing:-.015em;text-wrap:balance}
-p{margin:0;font-size:27px;font-weight:600;line-height:1.35;color:#d5ebe3}
+p{margin:0;font-size:29px;font-weight:500;line-height:1.35;color:#d5ebe3}
 .s{display:flex;align-items:center;height:510px;background:#fff;box-shadow:0 2px 2px rgba(0,20,14,.35),0 14px 24px -10px rgba(0,20,14,.6)}
 .s img{width:100%}</style></head>
-<body><div class="w"><h1>${esc(title)}</h1><p>${tag ? esc(tag) + ' from<br>' : ''}FabPlay at Hawken School</p></div>${art ? `<div class="s">${art}</div>` : ''}</body></html>`;
+<body><div class="w"><h1${title.includes('FabPLAI') ? ' style="font-weight:500"' : ''}>${named(title)}</h1><p>${tag ? esc(tag) + ' from<br>' : ''}${named('Hawken FabPLAI')}</p></div>${art ? `<div class="s">${art}</div>` : ''}</body></html>`;
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' });
